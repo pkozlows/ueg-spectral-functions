@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.3.3)  6 NOV 2026 21:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.3.3)  29 NOV 2026 10:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/Users/patrykkozlowski/Library/CloudStorage/OneDrive-HarvardUniversity/Attachments/pk_notes/src/ueg_spectral_functions/apssamp
-(/Users/patrykkozlowski/Library/CloudStorage/OneDrive-HarvardUniversity/Attachments/pk_notes/src/ueg_spectral_functions/apssamp.tex
+**/Users/patrykkozlowski/Library/CloudStorage/OneDrive-HarvardUniversity/Attachments/pk_notes/src/ueg_spectral_functions/ce
+(/Users/patrykkozlowski/Library/CloudStorage/OneDrive-HarvardUniversity/Attachments/pk_notes/src/ueg_spectral_functions/ce.tex
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
 (/usr/local/texlive/2024/texmf-dist/tex/latex/revtex/revtex4-2.cls
@@ -218,12 +218,9 @@ Class revtex4-2 Info: multicol was not loaded (OK!) on input line 58.
 File: l3backend-pdftex.def 2024-02-20 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count282
 \l__pdf_internal_box=\box70
-) (./apssamp.aux
-
-LaTeX Warning: Label `eq:cumulant' multiply defined.
-
 )
-\openout1 = `apssamp.aux'.
+No file ce.aux.
+\openout1 = `ce.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 58.
 LaTeX Font Info:    ... okay on input line 58.
@@ -239,7 +236,7 @@ LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 58.
 LaTeX Font Info:    ... okay on input line 58.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 58.
 LaTeX Font Info:    ... okay on input line 58.
- (/usr/local/texlive/2024/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+(/usr/local/texlive/2024/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count283
 \scratchdimen=\dimen153
@@ -258,7 +255,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (/usr/local/texlive/2024/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-\openout3 = `apssampNotes.bib'.
+\openout3 = `ceNotes.bib'.
 
 LaTeX Font Info:    Trying to load font information for U+msa on input line 123.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -269,10 +266,18 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 123.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 
+LaTeX Warning: Reference `sec:theory' on page 1 undefined on input line 135.
+
+
 LaTeX Warning: Reference `sec:results' on page 1 undefined on input line 137.
 
 
 LaTeX Warning: Reference `sec:conclusions' on page 1 undefined on input line 137.
+
+
+Underfull \hbox (badness 1314) in paragraph at lines 157--159
+[]\OT1/cmr/m/n/10 In or-der to de-ter-mine $\OML/cmm/m/it/10 G[]$ \OT1/cmr/m/n/10 in BWs2+C, a self-
+ []
 
 [1{/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
 Overfull \hbox (28.9709pt too wide) detected at line 209
@@ -280,36 +285,38 @@ Overfull \hbox (28.9709pt too wide) detected at line 209
  []
 
 
-Underfull \hbox (badness 1077) in paragraph at lines 219--220
+Underfull \hbox (badness 1077) in paragraph at lines 217--218
 []\OT1/cmr/m/n/10 The the-o-ries in-ves-ti-gated be-low make use of the
  []
 
 
-Overfull \hbox (65.11383pt too wide) detected at line 265
-[]\OML/cmm/m/it/10 g[]\OT1/cmr/m/n/10 (\OT1/cmr/bx/n/10 k\OML/cmm/m/it/10 ; \OT1/cmr/bx/n/10 q\OT1/cmr/m/n/10 ) = [] [](\OT1/cmr/bx/n/10 k \OML/cmm/m/it/10 ; \OT1/cmr/bx/n/10 k \OMS/cmsy/m/n/10 ^^@ \OT1/cmr/bx/n/10 q \OMS/cmsy/m/n/10 j \OML/cmm/m/it/10 i a\OT1/cmr/m/n/10 ) (\OT1/cmr/bx/n/10 X \OT1/cmr/m/n/10 + \OT1/cmr/bx/n/10 Y\OT1/cmr/m/n/10 )[] = [] \OML/cmm/m/it/10 v\OT1/cmr/m/n/10 (\OT1/cmr/bx/n/10 q\OT1/cmr/m/n/10 ) [](\OT1/cmr/bx/n/10 X \OT1/cmr/m/n/10 + \OT1/cmr/bx/n/10 Y\OT1/cmr/m/n/10 )[]\OML/cmm/m/it/10 ;
- []
+Package natbib Warning: Citation `kas2014' on page 2 undefined on input line 300.
 
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 321--337
-\OT1/cmr/m/n/10 with $[] = [][] \OML/cmm/m/it/10 ^^O[]a[]a[]$\OT1/cmr/m/n/10 , $[] =
+Underfull \hbox (badness 10000) in paragraph at lines 311--327
+\OT1/cmr/m/n/10 with $[] = [][] \OML/cmm/m/it/10 ^^O[]a[]a[]$\OT1/cmr/m/n/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 321--337
-[][] \OML/cmm/m/it/10 ![]b[]b[]$\OT1/cmr/m/n/10 , and $[] =
+Underfull \hbox (badness 10000) in paragraph at lines 311--327
+[] \OT1/cmr/m/n/10 = [][] \OML/cmm/m/it/10 ![]b[]b[]$\OT1/cmr/m/n/10 , and $[] =
  []
 
 
-Underfull \hbox (badness 1371) in paragraph at lines 321--337
+Underfull \hbox (badness 1371) in paragraph at lines 311--327
 [][] [][] \OML/cmm/m/it/10 g[]\OT1/cmr/m/n/10 (\OML/cmm/b/it/10 k\OML/cmm/m/it/10 ; \OML/cmm/b/it/10 q\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 a[]a[] []$\OT1/cmr/m/n/10 , where
  []
 
 
-Overfull \hbox (80.29222pt too wide) detected at line 343
-[][] \OT1/cmr/m/n/10 = \OMS/cmsy/m/n/10 ^^@\OML/cmm/m/it/10 i\OT1/cmr/m/n/10 ^^C[] \OMS/cmsy/m/n/10 ^^@ [] [] j\OML/cmm/m/it/10 g[]\OMS/cmsy/m/n/10 j[] [][]  \OML/cmm/m/it/10 d^^\ e[] e[];
+Overfull \hbox (84.73656pt too wide) detected at line 332
+[]
  []
 
-(./apssamp.bbl [3]) [4] (./apssamp.aux)
+No file ce.bbl.
+
+Package natbib Warning: There were undefined citations.
+
+[3] (./ce.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -319,22 +326,22 @@ L3 programming layer <2024-02-20>
 LaTeX Warning: There were undefined references.
 
 
-LaTeX Warning: There were multiply-defined labels.
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  ) 
 Here is how much of TeX's memory you used:
- 4782 strings out of 474116
- 67312 string characters out of 5743683
- 1963187 words of memory out of 5000000
- 27107 multiletter control sequences out of 15000+600000
+ 4752 strings out of 474116
+ 66825 string characters out of 5743683
+ 1966187 words of memory out of 5000000
+ 27082 multiletter control sequences out of 15000+600000
  564428 words of font info for 59 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 71i,12n,79p,1211b,207s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 71i,12n,79p,1206b,207s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb>
-Output written on apssamp.pdf (4 pages, 255716 bytes).
+Output written on ce.pdf (3 pages, 245878 bytes).
 PDF statistics:
- 117 PDF objects out of 1000 (max. 8388607)
- 70 compressed objects within 1 object stream
+ 114 PDF objects out of 1000 (max. 8388607)
+ 68 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 
