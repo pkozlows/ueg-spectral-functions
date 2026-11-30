@@ -43,6 +43,7 @@
 \usepackage{graphicx}% Include figure files
 \usepackage{dcolumn}% Align table columns on decimal point
 \usepackage{bm}% bold math
+\DeclareMathOperator{\sgn}{sgn}
 %\usepackage{hyperref}% add hypertext capabilities
 %\usepackage[mathlines]{lineno}% Enable numbering of text and display math
 %\linenumbers\relax % Commence numbering lines
@@ -145,7 +146,24 @@ G_k(t) = G_k^{0}(t)\, e^{C_k(t)},
 \label{eq:cumulant}
 \end{equation}
 with the non-interacting Green's function $G_k^{0}(t)$ and the cumulant $C_k(t)$. 
-\subsection{BWs2+C}
+\subsection{Expansion in the bare interaction $v$}
+The second Born theory postulates that the Dyson expansion, up to second order in the bare Coulomb interaction $v$, is
+\begin{align}
+G^{-1}_k(\omega)
+&\approx \left( G^{\rm{HF}}_k(\omega)\right)^{-1} - {\Sigma}^{(2)}_{kk}[\bm{\varepsilon}^{\rm HF}](\omega).\label{eq:dyson_born}
+\end{align}
+This is equivalent to determining $G_k$ via a second-order Moller-Plesset (MP2) partitioning.
+ However, the second-order cumulant (2+C), which is obtained by setting the Dyson and cumulant expansions equal to second order in $v$, yields a featureless spectral function due to a lack of dynamical screening in 2+C. This comes as no surprise because the divergence of MP2 when going towards the thermodynamic limit in metallic systems, like the UEG, is well known.
+ Thus, we instead prusue the size-consistent, second-order Brillouin-Wigner (BWs2) partitioning, where the Dyson equation takes the form
+\begin{align}
+G^{-1}_k(\omega)
+% &= \omega - (\mathbf{F} + \mathbf{W})
+%    - \big[ \bm{\Sigma}(\omega) - \mathbf{W} \big] \\
+&\approx ( G^{(0)}_k(\omega) \big)^{-1}
+   - {\Sigma}^{\mathrm{eff}}_{kk}(\omega)\label{eq:dyson_bws2},
+\end{align}
+with  ${\Sigma}^{\mathrm{eff}}_{kk}(\omega) \equiv {\Sigma}^{(2)}_{kk}[\bm{\tilde{\varepsilon}}](\omega) - {W}_{kk}$.
+% cite Tolle, Head-Gordon, and Chen and Tew
 In the BWs2 partition,
 \begin{equation}
 G^{(0)}_k(\omega)
@@ -158,21 +176,7 @@ In order to determine $G^{(0)}_k$ in BWs2+C, a self-consistent optimization must
 % This has the function of incorporating dynamical screening that the standard Moller-Plesset partitioning lacks. 
 
 % This is reminiscent of, for example, EOM-CCSD, which, in the EOM calculation, formally exhibits fifth-order scaling, but the ground-state CCSD calculation remains at sixth-order scaling. 
-The second Born theory postulates that the Dyson expansion, up to second order in the bare Coulomb interaction $v$, is
-\begin{align}
-G^{-1}_k(\omega)
-&\approx \left( G^{\rm{HF}}_k(\omega)\right)^{-1} - {\Sigma}^{(2)}_{kk}[\bm{\varepsilon}^{\rm HF}](\omega).\label{eq:dyson_born}
-\end{align}
-This is equivalent to determining $G_k$ via a second-order Moller-Plesset (MP2) partitioning.
- However, the second-order cumulant (2+C), which is obtained by setting the Dyson and cumulant expansions equal to second order in $v$, yields a featureless spectral function due to a lack of dynamical screening in 2+C. This comes as no surprise because the divergence of MP2 when going towards the thermodynamic limit in metallic systems, like the UEG, is well known. Thus, we instead choose to determine $G_k$ via a size-consistent, second-order Brillouin-Wigner (BWs2) partitioning, where the Dyson equation takes the form
-\begin{align}
-G^{-1}_k(\omega)
-% &= \omega - (\mathbf{F} + \mathbf{W})
-%    - \big[ \bm{\Sigma}(\omega) - \mathbf{W} \big] \\
-&\approx ( G^{(0)}_k(\omega) \big)^{-1}
-   - {\Sigma}^{\mathrm{eff}}_{kk}(\omega)\label{eq:dyson_bws2},
-\end{align}
-with  ${\Sigma}^{\mathrm{eff}}_{kk}(\omega) \equiv {\Sigma}^{(2)}_{kk}[\bm{\tilde{\varepsilon}}](\omega) - {W}_{kk}$. Setting the Dyson and cumulant expansions equal to second order in $v$ yields
+ Setting the Dyson and cumulant expansions equal to second order in $v$ yields
 % , BWs2+C. While this is technically still an expansion in $v$, now the single-particle energies have been renormalized, which is expected to incorporate dynamical screening effects. Furthermore, it has been shown by Tew that BWs2 facilitates the accurate computation of quasiparticle energies for strongly correlated molecular systems. 
 \begin{align}
 C_{k}(t)
@@ -212,9 +216,11 @@ $\tilde{\epsilon}_{ki}^{ab} = \tilde{\varepsilon}_a + \tilde{\varepsilon}_b - \t
 \begin{align}
   C_{k}(t) &= \sum_{iab} \frac{\mathcal{K}_{ki}^{ab} }{\left(\tilde{\epsilon}_{k i}^{a b}\right)^2}\left(e^{-i \tilde{\epsilon}_{k i}^{a b} t} +i \tilde{\epsilon}_{k i}^{a b} t -1 \right) \nonumber\\&+\sum_{ija} \frac{\mathcal{K}_{ij}^{ka}}{\left(\tilde{\epsilon}_{k a}^{i j}\right)^2} \left(e^{-i \tilde{\epsilon}_{k a}^{i j} t} +i \left( 1-\alpha_2 /2\right) \tilde{\epsilon}_{k a}^{i j} t -1 \right). \label{eq:bws2_cumulant}
 \end{align}
+A few notes are in order for the parameter choices. When $\alpha_1 = \alpha_2 = 0$, We recover the second Born theory. 
+When $\alpha_1 = \alpha_2 = 2$, we recover coupled cluster doubles with Only the Mosaic terms retained. $\alpha_1 = 4,\alpha_2 = 0$ has been shown by Hedin, Gordon, and coworkers to deliver the optimal chemical accuracy on molecular test sets. 
 Note that this reduces to the second-order cumulant when $\alpha_1 = \alpha_2 = 0$. The method which determines the cumulant in this way is referred to as BWs2+C. 
-\subsection{GW+C}
-The theories investigated below make use of the screened Coulomb interaction, which is obtained from the direct random-phase approximation (dRPA). Normally, a diagonalization of the Casida equation would incur an $O(N^6)$ scaling. However, taking advantage of the isotropy of the UEG, we can determine the quasiboson frequencies $\omega_\nu{\mathbf{q}}$ and coupling strengths $g_\nu{\bm k, \mathbf{q}}$ through an auxiliary-boson (AB) expansion of a Casida equation for a representative momentum transfer vector $\mathbf{q}$ in each star. This has the effect of reducing to sublinear scaling with system size. The Casida equation is
+\subsection{Expansion in the screened interaction $W$}
+Traditionally, the perturbation parameter in MBPT has been the screened Coulomb interaction W, typically obtained from the direct random phase approximation. There is a wide body of literature which details how to obtain the screened interaction directly in the thermodynamic limit. However, in our study, because we are interested in seeing the convergence behavior towards the thermodynamic limit, in the finite basis, Excitation energies $\Omega$ and transition densities may be obtained by solving the Casida equation: 
 \begin{equation}
 \begin{pmatrix}
 \mathbf{A} & \mathbf{B} \\
@@ -253,16 +259,18 @@ where
 %     &= \delta_{ij}\delta_{ab}\left(\green{\epsilon_a^{\rm HF}}-\green{\epsilon_i^{\rm HF}}\right)+\langle\Phi_i^a|\green{\hat V_{\rm res}}|\Phi_j^b\rangle\\
 % B_{ia,jb} &= \langle\Phi_i^a|\green{\hat V_{\rm res}}|\Phi_j^b\rangle.
 \end{align}
-Here, $i$ and $j$ label occupied bands, $a = i + \mathbf{q}$ and $b = j + \mathbf{q}$ label unoccupied orbitals, and $v(\mathbf{q}) = 4\pi/(V q^2)$ is the Coulomb interaction in a supercell of volume $V$.
-
-% Because momentum is conserved, the Casida matrix is block diagonal in the transferred momentum $\mathbf{q}$. Diagonalizing each block yields a set of bosonic modes $\nu$ (which include the plasmon) with frequencies $\Omega_\nu(\mathbf{q})$.
- The corresponding hole--boson coupling is
+Here, $i,j$ and $a = i + \mathbf{q}, b = j + \mathbf{q}$ label bands below and above the Fermi surface, respectively, and $v(\mathbf{q}) = 4\pi/(V q^2)$ is the Coulomb interaction in a supercell of volume $V$.  The corresponding hole--boson coupling is
 \begin{align}
 g_{\nu}(\mathbf{k},\mathbf{q}) &= \sqrt{2}\sum_{ia} (\mathbf{k}\,,\mathbf{k}-\mathbf{q}\,|\,i\,a)\,(\mathbf{X}+\mathbf{Y})_{ia,\nu} \\
 &= \sqrt{2}\,v(\mathbf{q})\sum_{i}(\mathbf{X}+\mathbf{Y})_{i,\,i+\mathbf{q};\,\nu},
 \label{eq:coupling}
 \end{align}
-where the second equality follows because, for plane waves, every allowed two-electron integral equals $v(\mathbf{q})$; the coupling is therefore independent of $\mathbf{k}$. 
+where the second equality follows because, for plane waves, every allowed two-electron integral equals $v(\mathbf{q})$; the coupling is therefore independent of $\mathbf{k}$. As alluded to above, it is equivalent to think of W as the bosonic propagator, and so omega and G are Understood as  bosonic frequencies and couplings, respectively. 
+
+Clearly, a full diagonalization of Eq.~\eqref{eq:casida} would scale as $O(N_O^3 N_V^3)$, where $N_O$ and $N_V$ are the number of occupied and virtual bands, respectively. However, taking advantage of the isotropy of the UEG, we can determine the quasiboson frequencies $\Omega_\nu(\mathbf{q})$ and coupling strengths $g_\nu(\mathbf{k},\mathbf{q})$ through an auxiliary-boson (AB) expansion of a Casida equation for a representative momentum transfer vector $\mathbf{q}$ in each star. This has the effect of reducing to sublinear scaling with system size.
+
+% Because momentum is conserved, the Casida matrix is block diagonal in the transferred momentum $\mathbf{q}$. Diagonalizing each block yields a set of bosonic modes $\nu$ (which include the plasmon) with frequencies $\Omega_\nu(\mathbf{q})$.
+
 
 Note that in the electron gas, the LDA exchange--correlation potential is a constant, so the LDA eigenvalues are simply the free-electron kinetic energies shifted by $V^{\rm xc}$. The LDA starting point therefore contains no correlation in its dispersion.
 
@@ -326,17 +334,48 @@ b_{\nu_{\bm{q}}}
 \right)$, where $\mathcal{O}$ and $\mathcal{V}$ are the sets of occupied and virtual bands, respectively, while $\mathcal{M}$ is the set of plasmonic modes. As indicated, given a plasmonic mode $\nu$, the associated momentum transfer $\bm{q}$ is already determined. The Plasmonic  frequencies $\omega_{\nu_{\bm{q}}}$and electron-plasmon couplings $g_{\nu}^{\rm pl}(\bm{k},\bm{q})$ are The eigenvalues  and transition densities taken from a direct RPA calculation starting from n. LDA reference as . The seasoned GW practitioner may be wary of this formulation because it seemingly mixes Hartree-fock single-particle energies with LDA screening. However, this has been done with empirical success in the self-consistent GW community for decades, so we pursue the same approach in defining the quasiboson Hamiltonian. 
 
 \subsubsection{Self-consistent cumulant expansion}
-For many decades, self-consistency has been pursued has been pursued within the Dyson framework. There have only been a few studies of carrying out the self-consistency in the cumulant formalism, which have shown promise for computing spectral functions of the hosting model . This is the first.  application of the self-consistent cumulant expansion to A fermionic system in the electron gas. Note that Holmes claimed to have done a self-consistent cumulant in the past, but this is not true self-consistency, as we show in the appendix.  Specifically, we compute the retarded Green's function in the time domain as In equation X, and then we solve for the cumulant via forward time integration of the following differential equation
+For many decades, self-consistency has been pursued has been pursued within the Dyson framework. There have only been a few studies of carrying out the self-consistency in the cumulant formalism. Early on, Holm's and Arce-Tian explored this, but it is shown in the appendix that this is not true self-consistency. Robinson investigated an alternative scheme originally proposed by Dunn.  which have shown promise for computing spectral functions of the hosting model . Thus, we believe that  This is the first.  application of the self-consistent cumulant expansion to A fermionic system in the electron gas.   Specifically, we compute the retarded Green's function in the time domain as In equation X, and then we solve for the cumulant via forward time integration of the following differential equation
 \begin{align}
-\frac{dC_k}{dt}=-i\Lambda_k - \sum_{i\in\mathcal{S}}\sum_\nu|g_{ki\nu}|^2\int_0^t\!d\tau\; e^{-i\Delta_{ki\nu}(t-\tau)}\; e^{-[C_k(t)-C_k(\tau)]+[C_i(t)-C_i(\tau)]},
+\frac{dC_k}{dt}&= - \sum_{p\in\mathcal{S}}\sum_{\nu_{\bm{q}}}|g_\nu(\bm{k,\bm{q}})|^2\int_0^t\!d\tau\; e^{-i\Delta_{kp\nu}(t-\tau)}\;\\
+&\times e^{-[C_k(t)-C_k(\tau)]+[C_p(t)-C_p(\tau)]},
 \end{align}
-where $\Delta_{ki\nu}=\epsilon^{\rm LDA}_i-\epsilon^{\rm LDA}_k-{\Omega_\nu}$, $\Lambda_k$ is a constant, ${g_{ki\nu}}$ is the electron-plasmon coupling, and $\mathbf{p}\in\mathcal{O}\cup\mathcal{V}$ is the momentum transfer associated with the plasmonic mode $\nu$. The set $\mathcal{S}$ is the set of all states $i$ such that $i=k+\bm{q}$ for some $\bm{q}\in\mathcal{M}$. Note that this is a nonlinear differential equation, which we solve by forward time integration. We use a second order Adams Ashford predictor step with the second order Adams-Moulton corrector step.
+where $\Delta_{kp\nu}=\epsilon^{\rm HF}_p-\epsilon^{\rm HF}_k- \Theta(k_F - |p|){\Omega_\nu}$,$g_{\nu}^{\rm pl}(\bm{k},\bm{q})$ is the electron-plasmon coupling, and $\mathbf{q}\in\mathcal{O}\cup\mathcal{V}$ is the momentum transfer associated with the plasmonic mode $\nu$. The set $\mathcal{S}$ is the set of all states $p$ such that $p=k+\bm{q}$ for some $\bm{q}\in\mathcal{M}$. This is a Volterra integral-differential equation, which we solve by forward time integration, following the procedure adopted in previous works.
+ Note that, unlike in frequency-domain self-consistency, where the exchange self-energy is updated after each iteration, When we instead do self-consistency via  forward term integration, The exchange contribution is assumed to be implicitly updated, given that we are solving for the static as well as dynamic part of the cumulant self-consistently together. From an alternative perspective, this corresponds to pursuing the MDIA closure from turbulence theory. For the equation of motion of the retarded Green's function, the DIA closure is analogous to $scGW_0$, while the MDIA closure is analogous to the self-consistent cumulant expansion.
 % \subsubsection{Delocalized coupled-cluster theory}
 % The D2 ansatz is 
 % We compute the DCC ground state by considering the following processes of excitation out of the reference Hartree-fock reference. Then we apply the tangent-space formalism to compute the spectral functions. We use the nomenclature dCC-X-SY-(Z, A) To denote a method, which, For the ground state calculation is X order In the fermions with Y coupled electron-boson excitations. See this paper for more details. 
 \section{Results}
-To assess the accuracy of our methods, we first present Plot the spectral function at the bottom of the band, ie k=0.-
-\section{Conclusions}
+\subsection{Found basis. }
+To assess the accuracy of our methods, we Investigate their efficacy in computing the spectral function for finite sup[ercells] of the UEG at the bottom of the band, ie k=0, forward the exact answer has been shown to be given by CCSDT. Previous works have only investigated csc and PRC for this system and even the both methods agree on the location of the Cisco parti pope to with then point one electron ports, their prediction for the satellite for their system occur at vastly different binding energies. SC-PRC and BWs@+c with 2,2 and 4,0 predicts the quasiparticle feature to erroneously occur at a binding energy of 0.5, 0.8 , and 1 ev too hgigh. Interestingly all methods place their first satellite feature on the CCSD sidde of the exact answer. As we approach the TDL, we see that it becomes difficult to interpret. Compare BWS2 + C to the other methods because the location of the quasiparticle peak does not seem to converge. SC-PRC predicts a similar quasiparticle location and weight as IRC, but the satellite peak is slightly shifted towards higher binding energies, and more pronounced that htat of PRC; This is a point that we will return to later. 
+\begin{figure*}
+\includegraphics{figs/k0_methods_3cells.png}
+\caption{\label{fig:k0_methods_3cells}Spectral functions at the bottom of the band at rs = 4 of the UEG. For supercell sizes of (a) 14 electrons in 19 orbitals, (b) 114 electrons in 485 orbitals, and (c) 294 electrons in 619 orbitals.}
+\end{figure*}
+We can now explore what the spectrum looks like across the momentum spectrum. Note that the previous figures are just vertical slices of the presentfigure at $k/k_F$ = 0. The gray rectangles in the first and third rows indicate defined basis error, as when constructing the plane wave bases, the kinetic energy cutoff used was smaller than 2 $k/k_F$. In accordance with what was seen previously, SCPRC predicts more pronounced satellite features than PRC. As seen in the previous figure, this does not necessarily come at the expense of transferring weight away from the quasiparticle peak, but rather the width of the SC PRC peaks seems to be smaller than those of PRC. Additionally, in figure \ref{fig:finite_akw}, we see A clear manifestation of the finite-size effect as the discontinuity between The location of the quasiparticle peak  below and above the Fermi surface.  BWS2 + C seems to remove this discontinuity quicker than the PRC-based methods. We don't know why. 
+\begin{figure*}
+\includegraphics{figs/finite_akw_rc_scrc_bws2c_22_bws2c_40.png}
+\caption{\label{fig:finite_akw}Spectral functions across the momentum spectrum  at rs = 4 of the UEG. Again, supercell sizes of 14 electrons in 19 orbitals, 114 electrons in 485 orbitals, and 294 electrons in 619 orbitals In the three rows of the figure, with the Columns corresponding to the different methods explored.}
+\end{figure*}
+\subsection{Thermodynamic limit }
+Now we can assess the behavior of methods directly in the TDL in figure \ref{fig:tdl_akw}. as was suggested in Figure \ref{fig:k0_methods_3cells}, BWS2+C does not give a well-defined answer in the TDL, so we just explore SCPRC. As we saw in our convergence study of figure \ref{fig:finite_akw}, the Satellite features are much more pronounced than for PRC. The spacing between the quasiparticle and satellites remains fairly similar. In particular, a large deviation with respect to PRC can be seen above the Fermi level, where SC PRC predicts regular spacing of the satellites, just as was done below the Fermi level. 
+\begin{figure*}
+\includegraphics{figs/tdl_akw_quad_eta0.05_ev.png}
+\caption{\label{fig:tdl_akw}Spectral functions across momenta at rs = 4 of the UEG in the TDL obtained with (a) PRC,(b) SC-PRC, (c) The improper retarded cumulant (IRC) (Side, Dave's paper ), and (d) G0W0 (Cite Dave's paper. ). A finite broadening of 0.05 eV was used.}
+\end{figure*}
+Next, we can look at correlation energies predicted by each scheme across different Wigner-Seitz radii. These were obtained by using the Galitski-McDowell 
+with the chemical potential computed as 
+The self-consistent PRC is qualitatively similar to its one-shot PRC foundation. However, notably, add larger RPA values. The self-consistent method follows QMC more closely.
+\begin{figure*}
+\includegraphics{figs/eps_c.png}
+\caption{\label{fig:eps_c}Correlation energies per particle in the TDL for different Wigner-Seitz radii. The reference correlation energies are taken from unbiased quantum Monte Carlo calculations. (To-do: verify if this is true and cite)}
+\end{figure*}
+Finally, we look at the momentum distribution predicted by SCPRC. It follows PRC quite closely, with the notable exception when approaching the Fermi surface from either side. This is due to the known tendency of the self-consistent cumulant to, at times, display negative spectral weight, which seems to happen closer to the Fermi surface and not away from it. The cause of this issue is explored in the appendix. 
+\begin{figure*}
+\includegraphics{figs/nk_rs4.png}
+\caption{\label{fig:nk_rs4}Momentum distribution function at rs = 4 of the UEG in the TDL obtained with (a) PRC,(b) SC-PRC, (c) The improper retarded cumulant (IRC) (Side, Dave's paper ), and (d) G0W0 (Cite Dave's paper. ).}
+\end{figure*}
+
+
 % \section{\label{sec:level1}First-level heading:\protect\\ The line
 % break was forced \lowercase{via} \textbackslash\textbackslash}
 
@@ -368,7 +407,7 @@ To assess the accuracy of our methods, we first present Plot the spectral functi
 % Either format may be used for submission purposes. \texttt{letter} sized paper should
 % be used when submitting to APS journals.
 
-% \subsubsection{Wide text (A level-3 head)}
+  % \subsubsection{Wide text (A level-3 head)}
 % The \texttt{widetext} environment will make the text the width of the
 % full page, as on page~\pageref{eq:wideeq}. (Note the use the
 % \verb+\pageref{#1}+ command to refer to the page number.) 
