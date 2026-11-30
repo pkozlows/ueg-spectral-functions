@@ -43,6 +43,7 @@
 \usepackage{graphicx}% Include figure files
 \usepackage{dcolumn}% Align table columns on decimal point
 \usepackage{bm}% bold math
+\usepackage{hyperref}
 \DeclareMathOperator{\sgn}{sgn}
 %\usepackage{hyperref}% add hypertext capabilities
 %\usepackage[mathlines]{lineno}% Enable numbering of text and display math
@@ -138,8 +139,18 @@ In Sec.~\ref{sec:theory}, after recounting $G_0W_0$+C, we introduce BWs2+C, a cu
 In Sec.~\ref{sec:results}, we use the aforementioned methods to compute spectral functions. Finally, in Sec.~\ref{sec:conclusions}, we discuss our findings and and propose future directions.
 
 \section{Theory}
-We compute spectral functions of the uniform electron gas (UEG) at a Wigner--Seitz radius of $r_s = 4$, which is a bellwether system for theoretical methods in the solid state. Practically, this is because this system has the same electron density as simple alkali metals, such as sodium. Theoretically, this is because the UEG at $r_s = 4$ lies outside the perturbative regime, where there is a notable lack of theoretical methods that can accurately compute spectral functions. In what follows, $i,j,\ldots$ and $a,b,\ldots$ denote momentum states below and above the Fermi level, respectively, while $p,q,\ldots$ denote general momentum states. We work in the spin-restricted formalism and with retarded quantities throughout. For a momentum $k$, 
-cumulant methods determine the interacting Green's function $G_k(t)$ as 
+We compute spectral functions of the uniform electron gas (UEG) at a Wigner--Seitz radius of $r_s = 4$, which is a bellwether system for theoretical methods in the solid state. Practically, this is because this system has the same electron density as simple alkali metals, such as sodium. Theoretically, this is because the UEG at $r_s = 4$ lies outside the perturbative regime. In what follows, $i,j,\ldots$ and $a,b,\ldots$ denote momentum states below and above the Fermi level, respectively, while $p,q,\ldots$ denote general momentum states. In the UEG, the two-electron integrals are given by
+\begin{equation}
+(pq|rs) 
+= \frac{1}{\Omega} \frac{4 \pi}{\left|\mathbf{K}_p-\mathbf{K}_r\right|^2} \delta_{\mathbf{K}_p-\mathbf{K}_r, \mathbf{K}_q-\mathbf{K}_s} \left(1-\delta_{\mathbf{K}_p, \mathbf{K}_r}\right),
+%   \begin{aligned}
+% \langle p q \mid r s\rangle= & \frac{1}{\Omega} \frac{4 \pi}{\left|\mathbf{K}_p-\mathbf{K}_r\right|^2} \delta_{\mathbf{K}_p}-\mathbf{K}_r, \mathbf{K}_q-\mathbf{K}_s \\
+% & \times\left(1-\delta_{\mathbf{K}_p, \mathbf{K} r}\right) .
+% \end{aligned}
+\end{equation}
+where $\Omega$ is the volume of the supercell and $\mathbf{K}_p$ is the wavevector associated with momentum state $p$. 
+We work in the spin-restricted formalism and with retarded quantities throughout. For a momentum $k$, 
+cumulant methods determine the interacting Green's function $G_k(t)$ in the time domain as 
 \label{sec:theory}
 \begin{equation}
 G_k(t) = G_k^{0}(t)\, e^{C_k(t)},
@@ -147,80 +158,73 @@ G_k(t) = G_k^{0}(t)\, e^{C_k(t)},
 \end{equation}
 with the non-interacting Green's function $G_k^{0}(t)$ and the cumulant $C_k(t)$. 
 \subsection{Expansion in the bare interaction $v$}
-The second Born theory postulates that the Dyson expansion, up to second order in the bare Coulomb interaction $v$, is
+Define the $k$th diagonal element of the second Born self-energy \emph{evaluated at} the vector $\bm{\varepsilon}$ of single-particle energies as
+\begin{align}
+  {\Sigma}^{(2)}_{kk}[\bm{\varepsilon}](\omega)&= \underbrace{\sum_{iab} \frac{\mathcal{K}_{ki}^{ab}}{\omega -{\varepsilon}_{ki}^{ab} + i0^+}}_{\Sigma_{kk}^{(2),\rm 2p1h}[\bm{\varepsilon}](\omega)}
+ + \underbrace{\sum_{ija} \frac{\mathcal{K}_{ij}^{ka}}{\omega - {\varepsilon}_{ka}^{ij} + i0^+}}_{\Sigma_{kk}^{(2),\rm 2h1p}[\bm{\varepsilon}](\omega)},
+\end{align}
+where
+$\mathcal{K}_{pq}^{rs} = (pr|qs) \left[ 2(pr|qs)-(ps|qr) \right]$ and $\varepsilon_{pq}^{rs} = \varepsilon_r + \varepsilon_s - \varepsilon_p - \varepsilon_q$.
+The second Born theory postulates that the Dyson equation may be approximated up to second order in $v$ as
 \begin{align}
 G^{-1}_k(\omega)
-&\approx \left( G^{\rm{HF}}_k(\omega)\right)^{-1} - {\Sigma}^{(2)}_{kk}[\bm{\varepsilon}^{\rm HF}](\omega).\label{eq:dyson_born}
+&\approx \left( G^{0}_k(\omega)\right)^{-1} - {\Sigma}^{(2)}_{kk}[\bm{\varepsilon}=\bm{\epsilon}^{\rm HF}](\omega),\label{eq:dyson_born}
 \end{align}
-This is equivalent to determining $G_k$ via a second-order Moller-Plesset (MP2) partitioning.
- However, the second-order cumulant (2+C), which is obtained by setting the Dyson and cumulant expansions equal to second order in $v$, yields a featureless spectral function due to a lack of dynamical screening in 2+C. This comes as no surprise because the divergence of MP2 when going towards the thermodynamic limit in metallic systems, like the UEG, is well known.
- Thus, we instead prusue the size-consistent, second-order Brillouin-Wigner (BWs2) partitioning, where the Dyson equation takes the form
+where $\bm{\epsilon}^{\rm HF}$ is a vector of HF single-particle energies and 
+\begin{equation}
+  G^{0}_k(\omega)\equiv G^{\rm{HF}}_k(\omega)=
+( \omega - \varepsilon_k^{\rm HF} )^{-1}.
+\end{equation}
+%  In the BWs2 partitioning, we replace the HF single-particle energies with renormalized single-particle energies $\tilde{\varepsilon}_p$ that are determined self-consistently. 
+This is analogous to the determination of $G_k$ via a second-order Moller-Plesset (MP2) partitioning. By setting the Dyson and cumulant expansions equal to second order in $v$, one obtains the Landau form of the second-order cumulant (2+C):
+\begin{align}
+  C_k(t) &= \int d\omega\, \frac{\beta_k(\omega)}{\omega^2}
+  \left(e^{-i\omega t} + i\omega t - 1\right),
+\label{eq:2c}
+\end{align}
+where $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} \Sigma_k^{(2)}[\bm{\varepsilon}=\bm{\epsilon}^{\rm HF}](\omega + \epsilon_k^{\rm HF})\right|$.
+ It is not surprising that 2+C yields a featureless spectral function when approching the thermodynamic limit (TDL) in the UEG, as the divergence of MP2 in metallic systems, such as the UEG in the TDL, is well known.
+
+ Thus, we instead consider the size-consistent, second-order Brillouin-Wigner (BWs2) partitioning, where the Dyson equation may be approximated to second order in $v$ as
 \begin{align}
 G^{-1}_k(\omega)
 % &= \omega - (\mathbf{F} + \mathbf{W})
 %    - \big[ \bm{\Sigma}(\omega) - \mathbf{W} \big] \\
-&\approx ( G^{(0)}_k(\omega) \big)^{-1}
+&\approx ( \tilde{G^{0}_k}(\omega) \big)^{-1}
    - {\Sigma}^{\mathrm{eff}}_{kk}(\omega)\label{eq:dyson_bws2},
 \end{align}
-with  ${\Sigma}^{\mathrm{eff}}_{kk}(\omega) \equiv {\Sigma}^{(2)}_{kk}[\bm{\tilde{\varepsilon}}](\omega) - {W}_{kk}$.
+with  ${\Sigma}^{\mathrm{eff}}_{kk}(\omega) \equiv {\Sigma}^{(2)}_{kk}[\bm{\varepsilon}=\bm{\tilde{\epsilon}}](\omega) - {\Lambda}_{kk}$.
 % cite Tolle, Head-Gordon, and Chen and Tew
-In the BWs2 partition,
+The BWs2 partition deals with a renormalized non-interacting Green's function $\tilde{G^{0}_k}(\omega)$, which is defined as
 \begin{equation}
-G^{(0)}_k(\omega)
+\tilde{G^{(0)}_k}(\omega)
 =
-\big(\underbrace{ \omega - \varepsilon_k^{\rm HF}}_{\left(G^{\rm{HF}}_k(\omega)\right)^{-1}} -( \underbrace{\alpha_1 \mathbf{W}^O \oplus \alpha_2 \mathbf{W}^V)_{kk}}_{{W}_{kk}} \big)^{-1},
+\big(\left(G^{\rm{HF}}_k(\omega)\right)^{-1} -( \underbrace{\alpha_1 \mathbf{\Lambda}^O \oplus \alpha_2 \mathbf{\Lambda}^V)_{kk}}_{{\Lambda}_{kk}} \big)^{-1}.
 \end{equation}
- where $\varepsilon^{\rm HF}_k$ is the HF single-particle energy. Elements of the $\bm{W}$ regularizer are $W^O_{ii}=\frac{1}{2}\Sigma_{ii}^{(2),\rm 2p1h}[\bm{\tilde{\varepsilon}}](\omega = \tilde{\varepsilon}_i)$ and $W^V_{aa}=\frac{1}{2}\Sigma_{aa}^{(2),\rm{2h1p}}[\bm{\tilde{\varepsilon}}](\omega = \tilde{\varepsilon}_a)$. $\Sigma_{pp}^{(2),\rm ch}[\mathbf{\tilde{\varepsilon}}](\omega)$ is the diagonal element of a given channel (ch=2h1p or ch=2p1h) of the second-order Born self-energy $\Sigma^{(2)}$ \emph{evaluated at} the BWs2 single-particle energies $\bm{\tilde{\varepsilon}}$ (whose $p$th element is $\tilde{\varepsilon}_p$). 
+ The elements of the $\bm{\Lambda}$ regularizer are $\Lambda^O_{ii}=\frac{1}{2}\Sigma_{ii}^{(2),\rm 2p1h}[\bm{\varepsilon}=\bm{\tilde{\epsilon}}](\omega = \tilde{\varepsilon}_i)$ and $\Lambda^V_{aa}=\frac{1}{2}\Sigma_{aa}^{(2),\rm{2h1p}}[\bm{\varepsilon}=\bm{\tilde{\epsilon}}](\omega = \tilde{\varepsilon}_a)$. 
+In order to determine $\bm{\Lambda}$, we must know the vector of BWs2 single particle energies $\bm{\tilde{\epsilon}}$, which in turn depend on $\bm{\Lambda}$. Thus, a self-consistent iteration must be performed, requiring repeated evaluation of $\Sigma^{(2)}$, which scales as $O(N^5)$. 
 
-In order to determine $G^{(0)}_k$ in BWs2+C, a self-consistent optimization must first be performed, that requires repeated evaluation of the second-order self-energy, which scales as $O(N^5)$. 
-% This has the function of incorporating dynamical screening that the standard Moller-Plesset partitioning lacks. 
-
-% This is reminiscent of, for example, EOM-CCSD, which, in the EOM calculation, formally exhibits fifth-order scaling, but the ground-state CCSD calculation remains at sixth-order scaling. 
- Setting the Dyson and cumulant expansions equal to second order in $v$ yields
-% , BWs2+C. While this is technically still an expansion in $v$, now the single-particle energies have been renormalized, which is expected to incorporate dynamical screening effects. Furthermore, it has been shown by Tew that BWs2 facilitates the accurate computation of quasiparticle energies for strongly correlated molecular systems. 
-\begin{align}
-C_{k}(t)
-&=
-i \int \frac{d\omega}{2\pi}
-e^{-i(\omega - \tilde{\varepsilon}_k)t}
-\frac{\Sigma^{\mathrm{eff}}_{kk}(\omega)}
-     {(\omega - \tilde{\varepsilon}_k)^2} \\
-&=
-i \int \frac{d\omega'}{2\pi}
-e^{-i\omega' t}
-\frac{\Sigma^{\mathrm{eff}}_{kk}(\omega' + \tilde{\varepsilon}_k)}
-     {(\omega')^2}. %\\
+ Again, setting the Dyson and cumulant expansions equal to second order in $v$ yields \eqref{eq:2c}, but now with $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} {\Sigma}^{\mathrm{eff}}_{kk}(\omega + \tilde{\varepsilon}_k)\right|$.
+% \begin{align}
+% C_{k}(t)
 % &=
-% \int d\omega\,
-% \frac{\beta_{pp}(\omega)}{\omega^2}
-% \left(
-% e^{-i \omega t}
-% + i \omega t
-% - 1
-% \right),
-\end{align}
-For momentum $k<k_F$, we have
-\begin{align}
-  \Sigma^{\mathrm{eff}}_{k}(\omega) 
-&= \Sigma_{kk}^{(2)}\!\left[ \bm{\tilde{\varepsilon}} \right](\omega) - \frac{\alpha_1}{2} \Sigma_{kk}^{(2),\rm{2p1h}}\!\left[ \bm{\tilde{\varepsilon}} \right](\tilde{\varepsilon}_k)\\
-\implies \Sigma^{\mathrm{eff}}_{k}(\omega + \tilde{\varepsilon}_k)  &=
-  \Sigma_{kk}^{(2)}\!\left[ \bm{\tilde{\varepsilon}} \right](\omega + \tilde{\varepsilon}_k) - \frac{\alpha_1}{2} \Sigma_{kk}^{(2),\rm 2p1h}\!\left[ \bm{\tilde{\varepsilon}} \right](\tilde{\varepsilon}_k)\\
-\implies C_{k}(t) &= \sum_{iab} \frac{\mathcal{K}_{ki}^{ab} }{\left(\tilde{\epsilon}_{k i}^{a b}\right)^2}\left(e^{-i \tilde{\epsilon}_{k i}^{a b} t} +i \left( 1-\alpha_1 /2\right) \tilde{\epsilon}_{k i}^{a b} t -1 \right) \nonumber\\&+\sum_{ija} \frac{\mathcal{K}_{ij}^{ka}}{\left(\tilde{\epsilon}_{k a}^{i j}\right)^2} \left(e^{-i \tilde{\epsilon}_{k a}^{i j} t} +i \tilde{\epsilon}_{k a}^{i j} t -1 \right),
-% \begin{equation}
-%     C_{pp}^{(2;\alpha_1)}(t) = 
-%     \sum_{i a b}\frac{\mathcal{K}_{pi}^{ab} }{\left(\tilde{\epsilon}_{p i}^{a b}\right)^2}\left(e^{-i \tilde{\epsilon}_{p i}^{a b} t} +i \left( 1-\alpha_1 /2\right) \tilde{\epsilon}_{p i}^{a b} t -1 \right) +\sum_{i j a} \frac{\mathcal{K}_{ij}^{pa}}{\left(\tilde{\epsilon}_{p a}^{i j}\right)^2} \left(e^{-i \tilde{\epsilon}_{p a}^{i j} t} +i \tilde{\epsilon}_{p a}^{i j} t -1 \right)
-% \end{equation}
-\end{align}
-where $\mathcal{K}_{pq}^{rs} = (pr|qs) \left[ 2(pr|qs)-(ps|qr) \right]$,
-$\tilde{\epsilon}_{ki}^{ab} = \tilde{\varepsilon}_a + \tilde{\varepsilon}_b - \tilde{\varepsilon}_k - \tilde{\varepsilon}_i$, and $\tilde{\epsilon}_{ka}^{ij} = \tilde{\varepsilon}_i + \tilde{\varepsilon}_j - \tilde{\varepsilon}_k - \tilde{\varepsilon}_a$. By analogy for momentum $k>k_F$, we have
-\begin{align}
-  C_{k}(t) &= \sum_{iab} \frac{\mathcal{K}_{ki}^{ab} }{\left(\tilde{\epsilon}_{k i}^{a b}\right)^2}\left(e^{-i \tilde{\epsilon}_{k i}^{a b} t} +i \tilde{\epsilon}_{k i}^{a b} t -1 \right) \nonumber\\&+\sum_{ija} \frac{\mathcal{K}_{ij}^{ka}}{\left(\tilde{\epsilon}_{k a}^{i j}\right)^2} \left(e^{-i \tilde{\epsilon}_{k a}^{i j} t} +i \left( 1-\alpha_2 /2\right) \tilde{\epsilon}_{k a}^{i j} t -1 \right). \label{eq:bws2_cumulant}
-\end{align}
-A few notes are in order for the parameter choices. When $\alpha_1 = \alpha_2 = 0$, We recover the second Born theory. 
-When $\alpha_1 = \alpha_2 = 2$, we recover coupled cluster doubles with Only the Mosaic terms retained. $\alpha_1 = 4,\alpha_2 = 0$ has been shown by Hedin, Gordon, and coworkers to deliver the optimal chemical accuracy on molecular test sets. 
-Note that this reduces to the second-order cumulant when $\alpha_1 = \alpha_2 = 0$. The method which determines the cumulant in this way is referred to as BWs2+C. 
+% i \int \frac{d\omega}{2\pi}
+% e^{-i(\omega - \tilde{\varepsilon}_k)t}
+% \frac{\Sigma^{\mathrm{eff}}_{kk}(\omega)}
+%      {(\omega - \tilde{\varepsilon}_k)^2}\\
+% &= \sum_{iab} \mathcal{K}_{ki}^{ab}\, f_{\beta_1}\!\left(\tilde{\epsilon}_{k i}^{a b},t\right)
+% +\sum_{ija} \mathcal{K}_{ij}^{ka}\, f_{\beta_2}\!\left(\tilde{\epsilon}_{k a}^{i j},t\right),
+% % \begin{equation}
+% %     C_{pp}^{(2;\alpha_1)}(t) = 
+% %     \sum_{i a b}\frac{\mathcal{K}_{pi}^{ab} }{\left(\tilde{\epsilon}_{p i}^{a b}\right)^2}\left(e^{-i \tilde{\epsilon}_{p i}^{a b} t} +i \left( 1-\alpha_1 /2\right) \tilde{\epsilon}_{p i}^{a b} t -1 \right) +\sum_{i j a} \frac{\mathcal{K}_{ij}^{pa}}{\left(\tilde{\epsilon}_{p a}^{i j}\right)^2} \left(e^{-i \tilde{\epsilon}_{p a}^{i j} t} +i \tilde{\epsilon}_{p a}^{i j} t -1 \right)
+% % \end{equation}
+% \end{align}
+% where $f_\beta(x,t) \equiv x^{-2}\left(e^{-ixt} + i\beta x t - 1\right)$, $\beta_1 = 1-\Theta(\mu - \epsilon^{\rm HF}_k)\frac{\alpha_1}{2}$, $\beta_2 = 1-\Theta(\epsilon^{\rm HF}_k-\mu)\frac{\alpha_2}{2}$, and we take $\mu=\frac{\tilde{\epsilon}_{k_{\rm HOMO}} + \tilde{\epsilon}_{k_{\rm LUMO}}}{2}$, where $\tilde{\epsilon}_{k_{\rm HOMO}}$ and $\tilde{\epsilon}_{k_{\rm LUMO}}$ are the highest occupied and lowest unoccupied BWs2 single-particle energies, respectively.
+
+A few notes are in order for the parameter choices. When $\alpha_1 = \alpha_2 = 0$, the regularizer $\Lambda_{kk}$ vanishes, and we recover 2+C.
+$\alpha_1 = \alpha_2 = 2$, yields coupled cluster doubles with only the mosaic diagrams retained. $\alpha_1 = 4,\alpha_2 = 0$ has been shown by Head-Gordon and coworkers to optimize chemical accuracy on molecular test sets. In this work, we explore the latter two parametrizations, which we label as BWs2+C $(\alpha_1,\alpha_2)$.
 \subsection{Expansion in the screened interaction $W$}
-Traditionally, the perturbation parameter in MBPT has been the screened Coulomb interaction W, typically obtained from the direct random phase approximation. There is a wide body of literature which details how to obtain the screened interaction directly in the thermodynamic limit. However, in our study, because we are interested in seeing the convergence behavior towards the thermodynamic limit, in the finite basis, Excitation energies $\Omega$ and transition densities may be obtained by solving the Casida equation: 
+Traditionally, the perturbation parameter in MBPT has been the screened Coulomb interaction W, typically obtained from the direct random phase approximation. The RPA screened interaction admits an analytical form in the TDL. However, our work is concerned with investigating convergence of spectral functions towards the TDL. In the finite basis, Excitation energies $\Omega$ and transition densities may be obtained by solving the Casida equation: 
 \begin{equation}
 \begin{pmatrix}
 \mathbf{A} & \mathbf{B} \\
