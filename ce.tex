@@ -156,8 +156,15 @@ cumulant methods determine the interacting Green's function $G_k(t)$ in the time
 G_k(t) = G_k^{0}(t)\, e^{C_k(t)},
 \label{eq:cumulant}
 \end{equation}
-with the non-interacting Green's function $G_k^{0}(t)$ and the cumulant $C_k(t)$. 
-\subsection{Expansion in the bare interaction $v$}
+with the non-interacting Green's function $G_k^{0}(t)$ and the cumulant $C_k(t)$. By setting the Dyson and cumulant expansions equal to first (second) order in the screened (bare) interaction, one arrives at the Landau form for the cumulant, which is given by,
+\begin{align}
+  C_k(t) &= \int d\omega\, \frac{\beta_k(\omega)}{\omega^2}
+  \left(e^{-i\omega t} + i\omega t - 1\right).
+\label{eq:2c}
+\end{align}
+We will explore schemes which determine $\beta_k(\omega)$ in different ways.
+\subsection{Cumulant expansions in the bare interaction}
+First, we explore cumulant approximations, which use the bare interaction $v$ as the perturbation parameter. To our knowledge, this is the first such investigation. 
 Define the $k$th diagonal element of the second Born self-energy \emph{evaluated at} the vector $\bm{\varepsilon}$ of single-particle energies as
 \begin{align}
   {\Sigma}^{(2)}_{kk}[\bm{\varepsilon}](\omega)&= \underbrace{\sum_{iab} \frac{\mathcal{K}_{ki}^{ab}}{\omega -{\varepsilon}_{ki}^{ab} + i0^+}}_{\Sigma_{kk}^{(2),\rm 2p1h}[\bm{\varepsilon}](\omega)}
@@ -176,14 +183,7 @@ where $\bm{\epsilon}^{\rm HF}$ is a vector of HF single-particle energies and
 ( \omega - \varepsilon_k^{\rm HF} )^{-1}.
 \end{equation}
 %  In the BWs2 partitioning, we replace the HF single-particle energies with renormalized single-particle energies $\tilde{\varepsilon}_p$ that are determined self-consistently. 
-This is analogous to the determination of $G_k$ via a second-order Moller-Plesset (MP2) partitioning. By setting the Dyson and cumulant expansions equal to second order in $v$, one obtains the Landau form of the second-order cumulant (2+C):
-\begin{align}
-  C_k(t) &= \int d\omega\, \frac{\beta_k(\omega)}{\omega^2}
-  \left(e^{-i\omega t} + i\omega t - 1\right),
-\label{eq:2c}
-\end{align}
-where $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} \Sigma_k^{(2)}[\bm{\varepsilon}=\bm{\epsilon}^{\rm HF}](\omega + \epsilon_k^{\rm HF})\right|$.
- It is not surprising that 2+C yields a featureless spectral function when approching the thermodynamic limit (TDL) in the UEG, as the divergence of MP2 in metallic systems, such as the UEG in the TDL, is well known.
+This is analogous to the determination of $G_k$ via a second-order Moller-Plesset (MP2) partitioning. Second Born theory admits a Landau form with $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} \Sigma_k^{(2)}[\bm{\varepsilon}=\bm{\epsilon}^{\rm HF}](\omega + \epsilon_k^{\rm HF})\right|$, which we refer to as 2+C. It is not surprising that 2+C yields a featureless spectral function when approching the thermodynamic limit (TDL) in the UEG, as the divergence of MP2 in metallic systems, such as the UEG in the TDL, is well known.
 
  Thus, we instead consider the size-consistent, second-order Brillouin-Wigner (BWs2) partitioning, where the Dyson equation may be approximated to second order in $v$ as
 \begin{align}
@@ -223,62 +223,53 @@ In order to determine $\bm{\Lambda}$, we must know the vector of BWs2 single par
 
 A few notes are in order for the parameter choices. When $\alpha_1 = \alpha_2 = 0$, the regularizer $\Lambda_{kk}$ vanishes, and we recover 2+C.
 $\alpha_1 = \alpha_2 = 2$, yields coupled cluster doubles with only the mosaic diagrams retained. $\alpha_1 = 4,\alpha_2 = 0$ has been shown by Head-Gordon and coworkers to optimize chemical accuracy on molecular test sets. In this work, we explore the latter two parametrizations, which we label as BWs2+C $(\alpha_1,\alpha_2)$.
-\subsection{Expansion in the screened interaction $W$}
-Traditionally, the perturbation parameter in MBPT has been the screened Coulomb interaction W, typically obtained from the direct random phase approximation. The RPA screened interaction admits an analytical form in the TDL. However, our work is concerned with investigating convergence of spectral functions towards the TDL. In the finite basis, Excitation energies $\Omega$ and transition densities may be obtained by solving the Casida equation: 
+\subsection{Cumulant expansions in the screened interaction}
+Next, we explore more familiar cumulant approximations, which use the screened interaction $W$ as the perturbation parameter.
+$W$ is typically obtained from the direct random phase
+approximation (dRPA), which admits an analytic form
+in the TDL of the UEG. In a finite basis, $W$ is obtained from solution of the Casida equation
 \begin{equation}
-\begin{pmatrix}
-\mathbf{A} & \mathbf{B} \\
--\mathbf{B} & -\mathbf{A}
-\end{pmatrix}
-\begin{pmatrix}
-\mathbf{X} \\
-\mathbf{Y}
-\end{pmatrix}
+\begin{pmatrix} \mathbf{A} & \mathbf{B} \\ -\mathbf{B} & -\mathbf{A} \end{pmatrix}
+\begin{pmatrix} \mathbf{X} \\ \mathbf{Y} \end{pmatrix}
 =
-\begin{pmatrix}
-\mathbf{X} \\
-\mathbf{Y}
-\end{pmatrix}
-\mathbf{\Omega},
+\begin{pmatrix} \mathbf{X} \\ \mathbf{Y} \end{pmatrix} \mathbf{\Omega},
 \label{eq:casida}
-%     \left(\begin{array}{ll}
-% \mathrm{A} & \mathrm{~B} \\
-% \mathrm{~B} & \mathrm{~A}
-% \end{array}\right)\left(\begin{array}{ll}
-% \mathrm{X} & \mathrm{Y} \\
-% \mathrm{Y} & \mathrm{X}
-% \end{array}\right)=\left(\begin{array}{cc}
-% \mathrm{X} & -\mathrm{Y} \\
-% -\mathrm{Y} & \mathrm{X}
-% \end{array}\right)\left(\begin{array}{ll}
-% \Omega & 0 \\
-% 0 & \Omega
-% \end{array}\right)
 \end{equation}
 where
 \begin{align}
-    A_{ia,jb} &= \delta_{ij}\delta_{ab} \left(\epsilon_a^{\rm LDA}-\epsilon_i^{\rm LDA}\right) + v(\mathbf{q}),\\
-    B_{ia,jb} &= v(\mathbf{q}).
-% \left(\green{\epsilon_a^{\rm HF}}+\red{\frac{v_M}{2}}-\green{\epsilon_i^{\rm HF}}-\red{\frac{v_M}{2}}\right)+\langle\Phi_i^a|\green{\hat V_{\rm res}}|\Phi_j^b\rangle\\
-%     &= \delta_{ij}\delta_{ab}\left(\green{\epsilon_a^{\rm HF}}-\green{\epsilon_i^{\rm HF}}\right)+\langle\Phi_i^a|\green{\hat V_{\rm res}}|\Phi_j^b\rangle\\
-% B_{ia,jb} &= \langle\Phi_i^a|\green{\hat V_{\rm res}}|\Phi_j^b\rangle.
+    A_{ia,jb} &= \delta_{ij}\delta_{ab}\left(\epsilon_a^{\rm LDA}-\epsilon_i^{\rm LDA}\right) + 2(ia|bj),\\
+    B_{ia,jb} &= 2(ia|jb),
 \end{align}
-Here, $i,j$ and $a = i + \mathbf{q}, b = j + \mathbf{q}$ label bands below and above the Fermi surface, respectively, and $v(\mathbf{q}) = 4\pi/(V q^2)$ is the Coulomb interaction in a supercell of volume $V$.  The corresponding hole--boson coupling is
+and $i,j$ ($a,b$) denote occupied (virtual) band indices.  Solving the full problem at once would require diagonalization of the dRPA matrix in Eq.~\eqref{eq:casida},
+with dimension $2N_O N_V$, where $N_O$ and $N_V$ are the number of occupied and virtual bands, respectively.
+This would be intractable for all but the smallest supercells. 
+
+% NEW: block structure stated *before* any cost discussion
+However, because momentum is conserved, $\mathbf{A}$ and $\mathbf{B}$ are block diagonal
+in the momentum transfer $\mathbf{q}$. In other words, only occupied-virtual pairs with
+$\mathbf{K}_a-\mathbf{K}_i=\mathbf{q}$ couple. We therefore solve
+Eq.~\eqref{eq:casida} separately for each $\mathbf{q}$, obtaining modes $\nu$
+with excitation energies $\Omega_\nu(\mathbf{q})$ and amplitudes
+$(\mathbf{X}+\mathbf{Y})_{\nu}$. With the Coulomb
+interaction $v(\mathbf{q}) = \frac{4\pi}{\Omega|\mathbf{q}|^2}$, the transition densities are obtained as 
 \begin{align}
-g_{\nu}(\mathbf{k},\mathbf{q}) &= \sqrt{2}\sum_{ia} (\mathbf{k}\,,\mathbf{k}-\mathbf{q}\,|\,i\,a)\,(\mathbf{X}+\mathbf{Y})_{ia,\nu} \\
-&= \sqrt{2}\,v(\mathbf{q})\sum_{i}(\mathbf{X}+\mathbf{Y})_{i,\,i+\mathbf{q};\,\nu},
+g_{\nu}(\mathbf{k},\mathbf{q})
+&= \sqrt{2}\,v(\mathbf{q})\sum_{i}(\mathbf{X}+\mathbf{Y})_{i,\,i+\mathbf{q};\,\nu}.
 \label{eq:coupling}
 \end{align}
-where the second equality follows because, for plane waves, every allowed two-electron integral equals $v(\mathbf{q})$; the coupling is therefore independent of $\mathbf{k}$. As alluded to above, it is equivalent to think of W as the bosonic propagator, and so omega and G are Understood as  bosonic frequencies and couplings, respectively. 
+% MOVED: the v(q) definition now precedes the equation that uses it.
+% It was a dangling "and v(q) = ..." fragment before.
+Physically, $\Omega_\nu(\mathbf{q})$ and $g_\nu(\mathbf{k},\mathbf{q})$ can be understood as the frequency and coupling strength of oscillation $\nu$ of the electronic density at wavevector $\mathbf{q}$, respectively. 
 
-Clearly, a full diagonalization of Eq.~\eqref{eq:casida} would scale as $O(N_O^3 N_V^3)$, where $N_O$ and $N_V$ are the number of occupied and virtual bands, respectively. However, taking advantage of the isotropy of the UEG, we can determine the quasiboson frequencies $\Omega_\nu(\mathbf{q})$ and coupling strengths $g_\nu(\mathbf{k},\mathbf{q})$ through an auxiliary-boson (AB) expansion of a Casida equation for a representative momentum transfer vector $\mathbf{q}$ in each star. This has the effect of reducing to sublinear scaling with system size.
-
-% Because momentum is conserved, the Casida matrix is block diagonal in the transferred momentum $\mathbf{q}$. Diagonalizing each block yields a set of bosonic modes $\nu$ (which include the plasmon) with frequencies $\Omega_\nu(\mathbf{q})$.
-
-
-Note that in the electron gas, the LDA exchange--correlation potential is a constant, so the LDA eigenvalues are simply the free-electron kinetic energies shifted by $V^{\rm xc}$. The LDA starting point therefore contains no correlation in its dispersion.
-
-Here, the cumulant is determined as $C_k(t) = \tilde{C}_k(t) - i\Lambda_k t$. The static part of the cumulant is $\Lambda_k = \Sigma_k^{\rm x} - V_k^{\rm xc}$, where $\Sigma_k^{\rm x}$ is the exchange self-energy. The reference Green's function and the dynamic part $\tilde{C}_k(t)$ are described below.
+% NEW/CHANGED: the cost discussion now comes after, as its own paragraph
+We can also exploit isotropy of the UEG: $\Omega_\nu(\mathbf{q})$ depends only on
+$|\mathbf{q}|$, so it suffices to solve Eq.~\eqref{eq:casida} for
+one representative $\mathbf{q}$ per star; the couplings for the remaining $\mathbf{q}$ in the star follow by
+symmetry. Finally, for large supercells even these per-star diagonalizations
+become prohibitively expensive, so we solve each block with the auxiliary-boson (AB)
+expansion~\cite{TODO} instead of a dense diagonalization.
+% TODO: one sentence on what AB gives you (Krylov-space dimension needed, converged
+% modes), and state the scaling precisely.
 
 % \subsubsection{Time-ordered cumulant}
 % In the time-ordered cumulant (TC), the dynamic part is
@@ -296,20 +287,13 @@ Here, the cumulant is determined as $C_k(t) = \tilde{C}_k(t) - i\Lambda_k t$. Th
 % \end{equation}
 % Throughout, the upper (lower) sign refers to particles with $k>k_{\rm F}$ (holes with $k<k_{\rm F}$), $\epsilon_{\rm F} \equiv \epsilon_{k_{\rm F}}^{\rm LDA}$ is the Fermi energy, and $\theta$ is the Heaviside step function. Thus, for a hole, only the portion of the self-energy below the Fermi level contributes to the cumulant.
 
-\subsubsection{Retarded cumulant}
-In the retarded cumulant (RC), the dynamic part is
-\begin{equation}
-    \tilde{C}_k^{\rm R}(t) = \int d\omega\, \frac{\beta_k^{\rm R}(\omega)}{\omega^2} \left( e^{-i\omega t} + i\omega t - 1 \right),
-    \label{eq:rc}
-\end{equation}
-where
-\begin{equation}
-\beta_k^{\rm R}(\omega) = \frac{1}{\pi}\left|\operatorname{Im} \Sigma_k^{\rm R}\!\left(\omega+\epsilon_k^{\rm LDA}\right)\right|.
-\end{equation}
+\subsubsection{Proper retarded cumulant}
+In the proper retarded cumulant (PRC) scheme, the cumulant is computed according to Eq.~\eqref{eq:2c} with $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} \Sigma_k^{G_0W_0}\!\left(\omega+\epsilon_k^{\rm LDA}\right)\right|$.
  The non-interacting reference takes the form
 \begin{equation}
-G_k^{{\rm R},0}(t) = -i\, \theta(t)\, e^{-i\epsilon_k^{\rm LDA} t}.
-\end{equation} Note that RC is preferred over the time-ordered cumulant (TC) because Kas, Rehr, and Reining showed that in the TDL, RC yields a more physical spectral function, treating particles and holes on an equal footing~\cite{kas2014}. They also showed that, at the bottom of the band, TC and RC are essentially equivalent, which is to be expected given the effective core-valence separation. 
+G_k^{0}(t) = -i\, \theta(t)\, e^{-i\epsilon_k^{\rm HF} t}.
+\end{equation} 
+% Note that RC is preferred over the time-ordered cumulant (TC) because Kas, Rehr, and Reining showed that in the TDL, RC yields a more physical spectral function, treating particles and holes on an equal footing~\cite{kas2014}. They also showed that, at the bottom of the band, TC and RC are essentially equivalent, which is to be expected given the effective core-valence separation. 
 % \subsection{Quasiboson formalism}
 The methods discussed below solve the Hamiltonian
 \begin{align}
