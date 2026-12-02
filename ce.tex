@@ -118,26 +118,25 @@
 
 %\tableofcontents
 \section{Introduction}
-\label{sec:intro}
-Electron-boson interactions are ubiquitous in condensed matter physics. For example, in core spectroscopy, the injection of a localized charge carrier couples to the plasmonic modes of the system, forming a fermionic polaron. This manifests in the observed spectrum as a sharp quasiparticle peak accompanied by satellite structures separated by the plasma frequency. In order to facilitate the interpretation of experiments, one may compute the spectral function, which is the direct observable in spectroscopy experiments.
-% , 
+% \label{sec:intro}
+% Electron-boson interactions are ubiquitous in condensed matter physics. For example, in core spectroscopy, the injection of a localized charge carrier couples to the plasmonic modes of the system, forming a fermionic polaron. This manifests in the observed spectrum as a sharp quasiparticle peak accompanied by satellite structures separated by the plasma frequency. In order to facilitate the interpretation of experiments, one may compute the spectral function, which is the direct observable in spectroscopy experiments.
+% % , 
 
-Many-body perturbation theory (MBPT) is commonly used to obtain the spectral function, which is proportional to the imaginary part of the retarded single-particle Green's function $G$. MBPT obtains the Green's function through perturbative expansion in the bosonic propagator; in electronic structure, it is common to choose bosonic propagator to be the screened Coulomb interaction $W$. Doing so has the function of improving upon the mean-field answer at reasonable computational cost. The lowest-order term in this perturbative expansion is $G_0W_0$, which has been empirically successful at describing quasiparticles in systems with weak to intermediate coupling. However, $G_0W_0$ famously fails to describe satellite features. One might hope to remedy this by incorporating self-consistency into the perturbative expansion. However, self-consistent $GW$ does not necessarily yield a better description of the satellites than $G_0W_0$; this has been attributed to the neglect of vertex corrections in $GW$.
-% TODO: cite self-consistent GW satellite studies
+% Many-body perturbation theory (MBPT) is commonly used to obtain the spectral function, which is proportional to the imaginary part of the retarded single-particle Green's function $G$. MBPT obtains the Green's function through perturbative expansion in the bosonic propagator; in electronic structure, it is common to choose bosonic propagator to be the screened Coulomb interaction $W$. Doing so has the function of improving upon the mean-field answer at reasonable computational cost. The lowest-order term in this perturbative expansion is $G_0W_0$, which has been empirically successful at describing quasiparticles in systems with weak to intermediate coupling. However, $G_0W_0$ famously fails to describe satellite features. One might hope to remedy this by incorporating self-consistency into the perturbative expansion. However, self-consistent $GW$ does not necessarily yield a better description of the satellites than $G_0W_0$; this has been attributed to the neglect of vertex corrections in $GW$.
+% % TODO: cite self-consistent GW satellite studies
 
-Coupled-cluster theory, a nonperturbative framework which has been established as the gold standard of ground-state molecular quantum chemistry when up to triple excitations are considered (CCSDT), offers a route to these vertex corrections. Excited-state properties, including spectral functions, may be obtained from its equation-of-motion extension (EOM-CC). However, the steep computational scaling of EOM-CCSDT limits its application to small supercells. Although one may slightly reduce the scaling by truncating the excitation hierarchy at doubles, it is unclear to what extent this incorporates the desired vertex corrections.
+% Coupled-cluster theory, a nonperturbative framework which has been established as the gold standard of ground-state molecular quantum chemistry when up to triple excitations are considered (CCSDT), offers a route to these vertex corrections. Excited-state properties, including spectral functions, may be obtained from its equation-of-motion extension (EOM-CC). However, the steep computational scaling of EOM-CCSDT limits its application to small supercells. Although one may slightly reduce the scaling by truncating the excitation hierarchy at doubles, it is unclear to what extent this incorporates the desired vertex corrections.
 
-The cumulant expansion presents a viable alternative, as it incorporates a class of vertex corrections by resumming the perturbation series. The cumulant expansion was identified as the exact solution for a single fermion coupled to a bath of bosons. As a result, it qualitatively reproduces the core spectrum, among other features. The cumulant expansion is typically performed on top of a $G_0W_0$ calculation, an approach we refer to as $G_0W_0+C$. Consequently, $G_0W_0+C$ inherits the starting-point dependence of $G_0W_0$. Furthermore, studies of finite supercells of the electron gas have shown that $G_0W_0+C$ deviates sizeably from numerically exact results. Therefore, we see a need to explore cumulant approaches apart from $G_0W_0+C$. 
-% TODO: cite finite-supercell benchmarks
+% The cumulant expansion presents a viable alternative, as it incorporates a class of vertex corrections by resumming the perturbation series. The cumulant expansion was identified as the exact solution for a single fermion coupled to a bath of bosons. As a result, it qualitatively reproduces the core spectrum, among other features. The cumulant expansion is typically performed on top of a $G_0W_0$ calculation, an approach we refer to as $G_0W_0+C$. Consequently, $G_0W_0+C$ inherits the starting-point dependence of $G_0W_0$. Furthermore, studies of finite supercells of the electron gas have shown that $G_0W_0+C$ deviates sizeably from numerically exact results. Therefore, we see a need to explore cumulant approaches apart from $G_0W_0+C$. 
+% % TODO: cite finite-supercell benchmarks
 
-% A remedy lies in the observation that core spectroscopy gives rise to an electronic polaron, in which the suddenly created hole couples to the bosonic degrees of freedom of the system. In this work, we exploit this observation by writing down a physically motivated Hamiltonian for the electronic polaron (albeit deriving a controlled approximation to the \emph{ab initio} problem) and solving for its Green's function. We are aided in this endeavor by the rapid development, in recent years, of techniques that provide near-exact solutions of polaron problems at reasonable computational cost.
-% \subsubsection{TODO: Why do we study the electron gas at rs = 4; It is a good model for alkali metals, and this density is also interesting because of the outside correlation contribution. Such that we are no longer in the perturbative regime
-% }
+% % A remedy lies in the observation that core spectroscopy gives rise to an electronic polaron, in which the suddenly created hole couples to the bosonic degrees of freedom of the system. In this work, we exploit this observation by writing down a physically motivated Hamiltonian for the electronic polaron (albeit deriving a controlled approximation to the \emph{ab initio} problem) and solving for its Green's function. We are aided in this endeavor by the rapid development, in recent years, of techniques that provide near-exact solutions of polaron problems at reasonable computational cost.
+% % \subsubsection{TODO: Why do we study the electron gas at rs = 4; It is a good model for alkali metals, and this density is also interesting because of the outside correlation contribution. Such that we are no longer in the perturbative regime
+% % }
 
-In Sec.~\ref{sec:theory}, after recounting $G_0W_0$+C, we introduce BWs2+C, a cumulant method based on a renormalized perturbation expansion in the bare Coulomb interaction $v$. We also study a self-consistent cumulant expansion.
-% This is followed by our quasiboson Hamiltonian and the techniques we use to solve it, namely the self-consistent cumulant expansion and delocalized coupled-cluster theory. 
-In Sec.~\ref{sec:results}, we use the aforementioned methods to compute spectral functions. Finally, in Sec.~\ref{sec:conclusions}, we discuss our findings and and propose future directions.
-
+% In Sec.~\ref{sec:theory}, after recounting $G_0W_0$+C, we introduce BWs2+C, a cumulant method based on a renormalized perturbation expansion in the bare Coulomb interaction $v$. We also study a self-consistent cumulant expansion.
+% % This is followed by our quasiboson Hamiltonian and the techniques we use to solve it, namely the self-consistent cumulant expansion and delocalized coupled-cluster theory. 
+% In Sec.~\ref{sec:results}, we use the aforementioned methods to compute spectral functions. Finally, in Sec.~\ref{sec:conclusions}, we discuss our findings and and propose future directions.
 \section{Theory}
 We compute spectral functions of the uniform electron gas (UEG) at a Wigner--Seitz radius of $r_s = 4$, which is a bellwether system for theoretical methods in the solid state. Practically, this is because this system has the same electron density as simple alkali metals, such as sodium. Theoretically, this is because the UEG at $r_s = 4$ lies outside the perturbative regime. In what follows, $i,j,\ldots$ and $a,b,\ldots$ denote momentum states below and above the Fermi level, respectively, while $p,q,\ldots$ denote general momentum states. In the UEG, the two-electron integrals are given by
 \begin{equation}
@@ -149,14 +148,14 @@ We compute spectral functions of the uniform electron gas (UEG) at a Wigner--Sei
 % \end{aligned}
 \end{equation}
 where $\Omega$ is the volume of the supercell and $\mathbf{K}_p$ is the wavevector associated with momentum state $p$. 
-We work in the spin-restricted formalism and with retarded quantities throughout. For a momentum $k$, 
+We work in the spin-restricted formalism, with proper self-energies, and with retarded quantities throughout, unless otherwise stated. For a momentum $k$, 
 cumulant methods determine the interacting Green's function $G_k(t)$ in the time domain as 
 \label{sec:theory}
 \begin{equation}
 G_k(t) = G_k^{0}(t)\, e^{C_k(t)},
 \label{eq:cumulant}
 \end{equation}
-with the non-interacting Green's function $G_k^{0}(t)$ and the cumulant $C_k(t)$. By setting the Dyson and cumulant expansions equal to first (second) order in the screened (bare) interaction, one arrives at the Landau form for the cumulant, which is given by,
+with the reference Green's function $G_k^{0}(t)$ and the cumulant $C_k(t)$. By setting the Dyson and cumulant expansions equal to first (second) order in the screened (bare) interaction, one arrives at the Landau form for the cumulant, which is given by,
 \begin{align}
   C_k(t) &= \int d\omega\, \frac{\beta_k(\omega)}{\omega^2}
   \left(e^{-i\omega t} + i\omega t - 1\right).
@@ -164,7 +163,7 @@ with the non-interacting Green's function $G_k^{0}(t)$ and the cumulant $C_k(t)$
 \end{align}
 We will explore schemes which determine $\beta_k(\omega)$ in different ways.
 \subsection{Cumulant expansions in the bare interaction}
-First, we explore cumulant approximations, which use the bare interaction $v$ as the perturbation parameter. To our knowledge, this is the first such investigation. 
+First, we explore cumulant approximations, which use the bare interaction $v$ as the perturbation parameter.
 Define the $k$th diagonal element of the second Born self-energy \emph{evaluated at} the vector $\bm{\varepsilon}$ of single-particle energies as
 \begin{align}
   {\Sigma}^{(2)}_{kk}[\bm{\varepsilon}](\omega)&= \underbrace{\sum_{iab} \frac{\mathcal{K}_{ki}^{ab}}{\omega -{\varepsilon}_{ki}^{ab} + i0^+}}_{\Sigma_{kk}^{(2),\rm 2p1h}[\bm{\varepsilon}](\omega)}
@@ -177,7 +176,7 @@ The second Born theory postulates that the Dyson equation may be approximated up
 G^{-1}_k(\omega)
 &\approx \left( G^{0}_k(\omega)\right)^{-1} - {\Sigma}^{(2)}_{kk}[\bm{\varepsilon}=\bm{\epsilon}^{\rm HF}](\omega),\label{eq:dyson_born}
 \end{align}
-where $\bm{\epsilon}^{\rm HF}$ is a vector of HF single-particle energies and 
+where $\bm{\epsilon}^{\rm HF}$ is a vector of HF single-particle energies, with the reference Green's function
 \begin{equation}
   G^{0}_k(\omega)\equiv G^{\rm{HF}}_k(\omega)=
 ( \omega - \varepsilon_k^{\rm HF} )^{-1}.
@@ -190,21 +189,21 @@ This is analogous to the determination of $G_k$ via a second-order Moller-Plesse
 G^{-1}_k(\omega)
 % &= \omega - (\mathbf{F} + \mathbf{W})
 %    - \big[ \bm{\Sigma}(\omega) - \mathbf{W} \big] \\
-&\approx ( \tilde{G^{0}_k}(\omega) \big)^{-1}
+&\approx ( {G^{0}_k}(\omega) \big)^{-1}
    - {\Sigma}^{\mathrm{eff}}_{kk}(\omega)\label{eq:dyson_bws2},
 \end{align}
 with  ${\Sigma}^{\mathrm{eff}}_{kk}(\omega) \equiv {\Sigma}^{(2)}_{kk}[\bm{\varepsilon}=\bm{\tilde{\epsilon}}](\omega) - {\Lambda}_{kk}$.
 % cite Tolle, Head-Gordon, and Chen and Tew
-The BWs2 partition deals with a renormalized non-interacting Green's function $\tilde{G^{0}_k}(\omega)$, which is defined as
+The BWs2 partition deals with a renormalized reference Green's function ${G^{0}_k}(\omega)$, which is defined as
 \begin{equation}
-\tilde{G^{(0)}_k}(\omega)
+{G^{(0)}_k}(\omega)
 =
 \big(\left(G^{\rm{HF}}_k(\omega)\right)^{-1} -( \underbrace{\alpha_1 \mathbf{\Lambda}^O \oplus \alpha_2 \mathbf{\Lambda}^V)_{kk}}_{{\Lambda}_{kk}} \big)^{-1}.
 \end{equation}
  The elements of the $\bm{\Lambda}$ regularizer are $\Lambda^O_{ii}=\frac{1}{2}\Sigma_{ii}^{(2),\rm 2p1h}[\bm{\varepsilon}=\bm{\tilde{\epsilon}}](\omega = \tilde{\varepsilon}_i)$ and $\Lambda^V_{aa}=\frac{1}{2}\Sigma_{aa}^{(2),\rm{2h1p}}[\bm{\varepsilon}=\bm{\tilde{\epsilon}}](\omega = \tilde{\varepsilon}_a)$. 
 In order to determine $\bm{\Lambda}$, we must know the vector of BWs2 single particle energies $\bm{\tilde{\epsilon}}$, which in turn depend on $\bm{\Lambda}$. Thus, a self-consistent iteration must be performed, requiring repeated evaluation of $\Sigma^{(2)}$, which scales as $O(N^5)$. 
 
- Again, setting the Dyson and cumulant expansions equal to second order in $v$ yields \eqref{eq:2c}, but now with $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} {\Sigma}^{\mathrm{eff}}_{kk}(\omega + \tilde{\varepsilon}_k)\right|$.
+ A Landau form akin to Eq.~\eqref{eq:2c} may again be derived, but now with $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} {\Sigma}^{\mathrm{eff}}_{kk}(\omega + \tilde{\varepsilon}_k)\right|$.
 % \begin{align}
 % C_{k}(t)
 % &=
@@ -221,13 +220,14 @@ In order to determine $\bm{\Lambda}$, we must know the vector of BWs2 single par
 % \end{align}
 % where $f_\beta(x,t) \equiv x^{-2}\left(e^{-ixt} + i\beta x t - 1\right)$, $\beta_1 = 1-\Theta(\mu - \epsilon^{\rm HF}_k)\frac{\alpha_1}{2}$, $\beta_2 = 1-\Theta(\epsilon^{\rm HF}_k-\mu)\frac{\alpha_2}{2}$, and we take $\mu=\frac{\tilde{\epsilon}_{k_{\rm HOMO}} + \tilde{\epsilon}_{k_{\rm LUMO}}}{2}$, where $\tilde{\epsilon}_{k_{\rm HOMO}}$ and $\tilde{\epsilon}_{k_{\rm LUMO}}$ are the highest occupied and lowest unoccupied BWs2 single-particle energies, respectively.
 
-A few notes are in order for the parameter choices. When $\alpha_1 = \alpha_2 = 0$, the regularizer $\Lambda_{kk}$ vanishes, and we recover 2+C.
-$\alpha_1 = \alpha_2 = 2$, yields coupled cluster doubles with only the mosaic diagrams retained. $\alpha_1 = 4,\alpha_2 = 0$ has been shown by Head-Gordon and coworkers to optimize chemical accuracy on molecular test sets. In this work, we explore the latter two parametrizations, which we label as BWs2+C $(\alpha_1,\alpha_2)$.
+ When $\alpha_1 = \alpha_2 = 0$, the regularizer $\Lambda_{kk}$ vanishes, and we recover 2+C.
+$\alpha_1 = \alpha_2 = 2$, yields coupled cluster doubles with only mosaic diagrams retained. $\alpha_1 = 4,\alpha_2 = 0$ has been shown by Head-Gordon and coworkers to optimize chemical accuracy on molecular test sets. In this work, we explore the latter two parametrizations, which we refer to as BWs2+C $(\alpha_1,\alpha_2)$.
 \subsection{Cumulant expansions in the screened interaction}
-Next, we explore more familiar cumulant approximations, which use the screened interaction $W$ as the perturbation parameter.
-$W$ is typically obtained from the direct random phase
-approximation (dRPA), which admits an analytic form
-in the TDL of the UEG. In a finite basis, $W$ is obtained from solution of the Casida equation
+Next, we explore more familiar cumulant approximations, which use the screened interaction $W$ as the perturbation parameter. We say "more familiar" because the well-known GW form for the self-energy is formally obtained from the lowest-order truncation of the Dyson expansion in $W$.
+$W$ is typically obtained from a direct random phase
+approximation (dRPA) on top of a non-interacting reference (which in the UEG are just the kinetic energies), i.e. $W\equiv W^{(0)}$.
+ This approach admits an analytic form
+in the TDL of the UEG. In a finite basis, $W$ is obtained via dRPA from solution of the Casida equation
 \begin{equation}
 \begin{pmatrix} \mathbf{A} & \mathbf{B} \\ -\mathbf{B} & -\mathbf{A} \end{pmatrix}
 \begin{pmatrix} \mathbf{X} \\ \mathbf{Y} \end{pmatrix}
@@ -238,13 +238,12 @@ in the TDL of the UEG. In a finite basis, $W$ is obtained from solution of the C
 where
 \begin{align}
     A_{ia,jb} &= \delta_{ij}\delta_{ab}\left(\epsilon_a^{\rm LDA}-\epsilon_i^{\rm LDA}\right) + 2(ia|bj),\\
-    B_{ia,jb} &= 2(ia|jb),
+    B_{ia,jb} &= 2(ia|jb).
 \end{align}
-and $i,j$ ($a,b$) denote occupied (virtual) band indices.  Solving the full problem at once would require diagonalization of the dRPA matrix in Eq.~\eqref{eq:casida},
+ Solving the full problem at once would require diagonalization of the dRPA matrix in Eq.~\eqref{eq:casida},
 with dimension $2N_O N_V$, where $N_O$ and $N_V$ are the number of occupied and virtual bands, respectively.
 This would be intractable for all but the smallest supercells. 
 
-% NEW: block structure stated *before* any cost discussion
 However, because momentum is conserved, $\mathbf{A}$ and $\mathbf{B}$ are block diagonal
 in the momentum transfer $\mathbf{q}$. In other words, only occupied-virtual pairs with
 $\mathbf{K}_a-\mathbf{K}_i=\mathbf{q}$ couple. We therefore solve
@@ -253,16 +252,14 @@ with excitation energies $\Omega_\nu(\mathbf{q})$ and amplitudes
 $(\mathbf{X}+\mathbf{Y})_{\nu}$. With the Coulomb
 interaction $v(\mathbf{q}) = \frac{4\pi}{\Omega|\mathbf{q}|^2}$, the transition densities are obtained as 
 \begin{align}
-g_{\nu}(\mathbf{k},\mathbf{q})
+g_{\nu}(\mathbf{q})
 &= \sqrt{2}\,v(\mathbf{q})\sum_{i}(\mathbf{X}+\mathbf{Y})_{i,\,i+\mathbf{q};\,\nu}.
 \label{eq:coupling}
 \end{align}
-% MOVED: the v(q) definition now precedes the equation that uses it.
-% It was a dangling "and v(q) = ..." fragment before.
-Physically, $\Omega_\nu(\mathbf{q})$ and $g_\nu(\mathbf{k},\mathbf{q})$ can be understood as the frequency and coupling strength of oscillation $\nu$ of the electronic density at wavevector $\mathbf{q}$, respectively. 
+% NOTE: the right-hand side of Eq. (coupling) has no k-dependence, yet the left side is g(k,q).
+% Either drop k on the left or keep it if you mean the sum over i to depend on k.
 
-% NEW/CHANGED: the cost discussion now comes after, as its own paragraph
-We can also exploit isotropy of the UEG: $\Omega_\nu(\mathbf{q})$ depends only on
+We also exploit the cubic symmetry in finite supercells of the UEG: $\Omega_\nu(\mathbf{q})$ depends only on
 $|\mathbf{q}|$, so it suffices to solve Eq.~\eqref{eq:casida} for
 one representative $\mathbf{q}$ per star; the couplings for the remaining $\mathbf{q}$ in the star follow by
 symmetry. Finally, for large supercells even these per-star diagonalizations
@@ -270,6 +267,32 @@ become prohibitively expensive, so we solve each block with the auxiliary-boson 
 expansion~\cite{TODO} instead of a dense diagonalization.
 % TODO: one sentence on what AB gives you (Krylov-space dimension needed, converged
 % modes), and state the scaling precisely.
+
+% NEW: W>, W<, W^R defined here, directly after the modes they are built from.
+% Why: they were previously introduced mid-derivation in the SC-PRC subsection,
+% but they are properties of the dRPA screening, and the PRC and SC-PRC schemes both use them.
+Together, the modes $\{\Omega_{\nu}(\mathbf{q}),g_{\nu}(\mathbf{q})\}$ define the screened interaction. At zero temperature, its retarded component is 
+\begin{equation}
+  W^{(0),R}_q(t) = \theta(t)\left[W^{(0),>}_q(t)-W^{(0),<}_q(t)\right],
+\end{equation}
+with the greater and lesser components
+\begin{align}
+  W^{(0),>}_q(t) &= -i\sum_\nu |g_\nu(\mathbf{q})|^2\,e^{-i\Omega_\nu (\bm{q}) t},\\
+  W^{(0),<}_q(t) &= -i\sum_\nu |g_\nu(\mathbf{q})|^2\,e^{+i\Omega_\nu (\bm{q}) t}.
+  \label{eq:W-modes}
+\end{align}
+For $t>0$, $W^{(0),>}$ and $W^{(0),<}$ describe a plasmon being emitted and absorbed, respectively. The $G_0W_0$ correlation self-energy may also be obtained as
+\begin{align}
+  \Sigma^{G_0W_0}_{k}(\omega) &= i\sum_{\bm{q}} \mathcal{W}_{k,q}(t)\,G^{(0),R}_{k-q}(t) \label{eq:sigma-c}\\
+  &= \sum_{\mathbf{q},\nu} |g_\nu(\mathbf{q})|^2
+  \Bigg[
+    \underbrace{\frac{1-n_{\mathbf{k}-\mathbf{q}}}{\omega-\epsilon^{\rm LDA}_{\mathbf{k}-\mathbf{q}}-\Omega_\nu(\mathbf{q})+0^+}}_{\Sigma^{G_0W_0, \rm 2p1h}_{k}(\omega)} \nonumber\\
+  &\qquad\qquad\qquad
+    +\underbrace{\frac{n_{\mathbf{k}-\mathbf{q}}}{\omega-\epsilon^{\rm LDA}_{\mathbf{k}-\mathbf{q}}+\Omega_\nu(\mathbf{q})+0^+}}_{\Sigma^{G_0W_0,\rm 2h1p}_{k}(\omega)}
+  \Bigg],
+  \label{eq:sigma-gw}
+\end{align}
+where $n_{\mathbf{p}}=\theta(\epsilon_{\rm F}-\epsilon^{\rm LDA}_{\mathbf{p}})$.
 
 % \subsubsection{Time-ordered cumulant}
 % In the time-ordered cumulant (TC), the dynamic part is
@@ -287,51 +310,105 @@ expansion~\cite{TODO} instead of a dense diagonalization.
 % \end{equation}
 % Throughout, the upper (lower) sign refers to particles with $k>k_{\rm F}$ (holes with $k<k_{\rm F}$), $\epsilon_{\rm F} \equiv \epsilon_{k_{\rm F}}^{\rm LDA}$ is the Fermi energy, and $\theta$ is the Heaviside step function. Thus, for a hole, only the portion of the self-energy below the Fermi level contributes to the cumulant.
 
-\subsubsection{Proper retarded cumulant}
-In the proper retarded cumulant (PRC) scheme, the cumulant is computed according to Eq.~\eqref{eq:2c} with $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} \Sigma_k^{G_0W_0}\!\left(\omega+\epsilon_k^{\rm LDA}\right)\right|$.
- The non-interacting reference takes the form
+\subsubsection{Retarded cumulant}
+In the retarded cumulant (RC) scheme, the cumulant is computed according to the Landau form in Eq.~\eqref{eq:2c} with $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} \Sigma_k^{c}\!\left(\omega+\epsilon_k^{\rm LDA}\right)\right|$.
+ The reference Green's function is
 \begin{equation}
 G_k^{0}(t) = -i\, \theta(t)\, e^{-i\epsilon_k^{\rm HF} t}.
 \end{equation} 
-% Note that RC is preferred over the time-ordered cumulant (TC) because Kas, Rehr, and Reining showed that in the TDL, RC yields a more physical spectral function, treating particles and holes on an equal footing~\cite{kas2014}. They also showed that, at the bottom of the band, TC and RC are essentially equivalent, which is to be expected given the effective core-valence separation. 
-% \subsection{Quasiboson formalism}
-The methods discussed below solve the Hamiltonian
-\begin{align}
-\hat{H}
-&=
-\hat{H}_{\rm el}
-+
-\hat{H}_{\rm pl}
-+
-\hat{H}_{\rm ep}
-\end{align}
-with $\hat{H}_{\rm el}=  \sum_{\bm{k}\in\mathcal{O}\cup\mathcal{V}}
-\epsilon_{\bm{k}}^{\rm HF}
-a_{\bm{k}}^{\dagger}a_{\bm{k}}$, $\hat{H}_{\rm pl}= \sum_{\nu_{\bm{q}}\in\mathcal{M}}
-\omega_{\nu_{\bm{q}}}
-b_{\nu_{\bm{q}}}^{\dagger}
-b_{\nu_{\bm{q}}}$, and $\hat{H}_{\rm ep}= \sum_{\bm{k},\bm{k}+\bm{q}\in\mathcal{O}}
-\sum_{\nu_{\bm{q}}\in\mathcal{M}}
-g_{\nu}^{\rm pl}(\bm{k},\bm{q})
-a_{\bm{k}+\bm{q}}^{\dagger}
-a_{\bm{k}}
-\left(
-b_{\nu_{-\bm{q}}}^{\dagger}
-+
-b_{\nu_{\bm{q}}}
-\right)$, where $\mathcal{O}$ and $\mathcal{V}$ are the sets of occupied and virtual bands, respectively, while $\mathcal{M}$ is the set of plasmonic modes. As indicated, given a plasmonic mode $\nu$, the associated momentum transfer $\bm{q}$ is already determined. The Plasmonic  frequencies $\omega_{\nu_{\bm{q}}}$and electron-plasmon couplings $g_{\nu}^{\rm pl}(\bm{k},\bm{q})$ are The eigenvalues  and transition densities taken from a direct RPA calculation starting from n. LDA reference as . The seasoned GW practitioner may be wary of this formulation because it seemingly mixes Hartree-fock single-particle energies with LDA screening. However, this has been done with empirical success in the self-consistent GW community for decades, so we pursue the same approach in defining the quasiboson Hamiltonian. 
+Note that RC is preferred over the time-ordered cumulant (TC), the latter of which has historically been the method of choice, but only places spectral weight on one side of the Fermi surface. Kas, Rehr, and Reining showed that the RC instead treats holes and particles on an equal footing~\cite{kas2014}. This is necessary to describe correlation effects, which rely on the mixing between occupied and virtual spaces.
+% % \subsection{Quasiboson formalism}
+% The methods discussed below solve the Hamiltonian
+% \begin{align}
+% \hat{H}
+% &=
+% \hat{H}_{\rm el}
+% +
+% \hat{H}_{\rm pl}
+% +
+% \hat{H}_{\rm ep}
+% \end{align}
+% with $\hat{H}_{\rm el}=  \sum_{\bm{k}\in\mathcal{O}\cup\mathcal{V}}
+% \epsilon_{\bm{k}}^{\rm HF}
+% a_{\bm{k}}^{\dagger}a_{\bm{k}}$, $\hat{H}_{\rm pl}= \sum_{\nu_{\bm{q}}\in\mathcal{M}}
+% \omega_{\nu_{\bm{q}}}
+% b_{\nu_{\bm{q}}}^{\dagger}
+% b_{\nu_{\bm{q}}}$, and $\hat{H}_{\rm ep}= \sum_{\bm{k},\bm{k}+\bm{q}\in\mathcal{O}}
+% \sum_{\nu_{\bm{q}}\in\mathcal{M}}
+% g_{\nu}^{\rm pl}(\bm{k},\bm{q})
+% a_{\bm{k}+\bm{q}}^{\dagger}
+% a_{\bm{k}}
+% \left(
+% b_{\nu_{-\bm{q}}}^{\dagger}
+% +
+% b_{\nu_{\bm{q}}}
+% \right)$, where $\mathcal{O}$ and $\mathcal{V}$ are the sets of occupied and virtual bands, respectively, while $\mathcal{M}$ is the set of plasmonic modes. As indicated, given a plasmonic mode $\nu$, the associated momentum transfer $\bm{q}$ is already determined. The Plasmonic  frequencies $\omega_{\nu_{\bm{q}}}$and electron-plasmon couplings $g_{\nu}^{\rm pl}(\bm{k},\bm{q})$ are The eigenvalues  and transition densities taken from a direct RPA calculation starting from n. LDA reference as . The seasoned GW practitioner may be wary of this formulation because it seemingly mixes Hartree-fock single-particle energies with LDA screening. However, this has been done with empirical success in the self-consistent GW community for decades, so we pursue the same approach in defining the quasiboson Hamiltonian. 
 
-\subsubsection{Self-consistent cumulant expansion}
-For many decades, self-consistency has been pursued has been pursued within the Dyson framework. There have only been a few studies of carrying out the self-consistency in the cumulant formalism. Early on, Holm's and Arce-Tian explored this, but it is shown in the appendix that this is not true self-consistency. Robinson investigated an alternative scheme originally proposed by Dunn.  which have shown promise for computing spectral functions of the hosting model . Thus, we believe that  This is the first.  application of the self-consistent cumulant expansion to A fermionic system in the electron gas.   Specifically, we compute the retarded Green's function in the time domain as In equation X, and then we solve for the cumulant via forward time integration of the following differential equation
+\subsubsection{Self-consistent retarded cumulant}
+\label{sec:sc-prc} % NEW: referenced from the W definition above
+For many decades, self-consistent MBPT in the screened interaction has been pursued
+ within the Dyson expansion. This has come with many promises; chief among them removing the starting point dependence of $G_0W_0$. Practically, this is done by constraining oneself to a GW form for the self-energy and then updating G, W, or both, all within the Dyson framework, leading to various self-consistent GW (scGW) schemes. Although scGW may improve correlation energies relative to $G_0W_0$, it does so at a significant additional computational expense. Furthermore, scGW often worsens the description of quasiparticle properties with respect to $G_0W_0$. scGW also fails to incorporate the vertex corrections that give rise to satellite features in the spectral function, which are present in metals, as evidenced by spectra ranging from numerically exact results of finite supercells of the UEG all the way to the experimental data of sodium.
+
+An alternative proposition would be to pursue a self-consistent MBPT in the screened interaction within the cumulant expansion. There been a few studies of such an approach. In these studies, it has been common to freeze the screened interaction at the RPA level, i.e. $W\equiv W_0$. Over two decades ago, Holm and Aryasetiwan attempted such a scheme, but it is shown in the Appendix that this does not enforce true self-consistency in the Green's function. Recently, Robinson investigated an alternative scheme, originally proposed by Dunn, which does enforce true self-consistency in the Green's function. However, Robinson dealt with the Holstein model, where the TC and RC are equivalent. In other words, it was not important for Robinson to treat holes and particles on an equal footing because there are no particles in the Holstein model. However, metals, like the UEG, have particles. Thus, we must derive a retarded self-consistent cumulant (SC-RC) scheme.
+
+We start from the exact equation of motion for the retarded Green's function,
+which for $t>0$ reads
+\begin{equation}
+  i\,\partial_t G^{R}_{k}(t) = \varepsilon_k\,G^{R}_{k}(t)
+  + \int_0^t d\tau\,\Sigma^{R}_k(t-\tau)\,G^{R}_{k}(\tau),
+  \label{eq:tcl-dyson}
+\end{equation}
+where $\varepsilon_k\equiv\varepsilon_k^{\rm HF}$ is the single-particle energy of the HF reference Green's function. We can solve this Volterra integro-differential equation by forward-time propagation, but we first need a recipe to evaluate the memory integral, which is the second term on the right-hand side.
+
+The first approximation that we make is to take
 \begin{align}
-\frac{dC_k}{dt}&= - \sum_{p\in\mathcal{S}}\sum_{\nu_{\bm{q}}}|g_\nu(\bm{k,\bm{q}})|^2\int_0^t\!d\tau\; e^{-i\Delta_{kp\nu}(t-\tau)}\;\\
-&\times e^{-[C_k(t)-C_k(\tau)]+[C_p(t)-C_p(\tau)]},
+  \Sigma^R_k(t-\tau) &\approx \Sigma^{G_0W_0}_k(t-\tau) \\
+&= \sum_{\bm{q}} \mathcal{W}_{k,q}(t-\tau)\,G^{(0),R}_{k-q}(t-\tau).
 \end{align}
-where $\Delta_{kp\nu}=\epsilon^{\rm HF}_p-\epsilon^{\rm HF}_k- \Theta(k_F - |p|){\Omega_\nu}$,$g_{\nu}^{\rm pl}(\bm{k},\bm{q})$ is the electron-plasmon coupling, and $\mathbf{q}\in\mathcal{O}\cup\mathcal{V}$ is the momentum transfer associated with the plasmonic mode $\nu$. The set $\mathcal{S}$ is the set of all states $p$ such that $p=k+\bm{q}$ for some $\bm{q}\in\mathcal{M}$. This is a Volterra integral-differential equation, which we solve by forward time integration, following the procedure adopted in previous works.
- Note that, unlike in frequency-domain self-consistency, where the exchange self-energy is updated after each iteration, When we instead do self-consistency via  forward term integration, The exchange contribution is assumed to be implicitly updated, given that we are solving for the static as well as dynamic part of the cumulant self-consistently together. From an alternative perspective, this corresponds to pursuing the MDIA closure from turbulence theory. For the equation of motion of the retarded Green's function, the DIA closure is analogous to $scGW_0$, while the MDIA closure is analogous to the self-consistent cumulant expansion.
+If we substitute this back into Eq.~\eqref{eq:tcl-dyson} and solve by forward time integration, we recover $G_0W_0$. If we instead affect a resummation by dressing $G^{(0),R}_{k-q}(t-\tau)\to G^{R}_{k-q}(t-\tau)$ we are choosing a closure known as the direct interaction approximation (DIA), which corresponds to $scGW_0$. But we need to go further in order to obtain a self-consistent cumulant. 
+Using the identity $G^{(0),R}_k(t-\tau) = -i\,\frac{G^{(0),R}_k(t)}{G^{(0),R}_k(\tau)}$ gives $\Sigma^{R}_k(t-\tau) = \sum_{\bm{q}} \mathcal{W}_{k,q}(t-\tau)\,
+  \frac{G^{(0),R}_{k-q}(t)}{G^{(0),R}_{k-q}(\tau)}$. 
+The second approximation that we make is a Markovian one, taking
+\begin{align}
+ G^R_k(\tau) &\approx U_k^{(0)}(t,\tau)\,G^R_k(t)\\
+ &= -i\,\frac{G^{(0),R}_k(t)}{G^{(0),R}_k(\tau)}\,G^R_k(t),
+\end{align}
+where $U_k^{(0)}(t,\tau) = -i\,\frac{G^{(0),R}_k(t)}{G^{(0),R}_k(\tau)}$ is the bare propagator. The purpose of the substitution is that it relieves us from having to know the entire history of $G^R_k(\tau)$ for all $\tau<t$. 
+% This substitution is correct up to first order in $W$.
+The error incurred by the first and second approximations are both of order $W^2$, so, to first order in $W$, we are left with
+\begin{equation}
+i\,\partial_t G^{R}_{k}(t) = \varepsilon_k\,G^{R}_{k}(t)
+  + \sum_{\bm{q}} \int_0^t d\tau\,\mathcal{W}_{k,q}(t-\tau)\,
+  \frac{G^{(0),R}_{k-q}(t)\,G^{R}_{k}(\tau)}{G^{(0),R}_{k-q}(\tau)}.
+  \label{eq:approx-eom-intermediate}
+\end{equation}
+At this point, we may dress $\frac{G^{(0),R}_{k-q}(t)}{G^{(0),R}_{k-q}(\tau)}\to\frac{G^{R}_{k-q}(t)}{G^{R}_{k-q}(\tau)}$. This closure is known as the modified direct interaction approximation (MDIA) and it corresponds to SC-RC. 
+
+To arrive at a form that more amenable to forward time integration, we write $G^R_k(t) = -i\,e^{-i\varepsilon_k t + C_k(t)}$ with $C_k(0)=0$.
+Then $\partial_t G^R_k = (-i\varepsilon_k+\partial_t C_k)\,G^R_k$ and so, with $\bm{K}_p = \bm{K}_k-\bm{q}$, we have
+\begin{align}
+  \partial_t C_k(t) &= -i\sum_{\bm{q}}\int_0^t d\tau\,\mathcal{W}_{k,q}(t-\tau)\,
+  e^{-i(\varepsilon_p-\varepsilon_k)(t-\tau)}\,\\ &\times
+  e^{-[C_k(t)-C_k(\tau)]+[C_p(t)-C_p(\tau)]}\\
+  &= -\sum_{q}\sum_{\nu_{\bm{q}}}
+  |g_\nu(\bm{k},\bm{q})|^2\int_0^t d\tau\,e^{-i\Delta_{kp\nu}(t-\tau)}
+  \nonumber\\
+  &\qquad\times e^{-[C_k(t)-C_k(\tau)]+[C_p(t)-C_p(\tau)]},
+  \label{eq:cumulant-final}
+\end{align}
+with
+\begin{equation}
+  \Delta_{kp\nu} = \varepsilon_p-\varepsilon_k + s_p\,\Omega_\nu ,
+\end{equation}
+where $s_p = \Theta(k_F > \bm{K}_p)-\Theta(k_F < \bm{K}_p)$.
+We solve Eq.~\eqref{eq:cumulant-final} by forward time integration, following
+Ref.~\cite{TODO}.
+
+Note that, unlike in frequency-domain self-consistency, where the exchange self-energy is updated after each iteration, when we instead do self-consistency via forward time integration, the exchange contribution is implicitly updated, since we solve for the static and dynamic parts of the cumulant self-consistently together. From an alternative perspective, this corresponds to pursuing the MDIA closure from turbulence theory. For the equation of motion of the retarded Green's function, the DIA closure is analogous to $scGW_0$, while the MDIA closure is analogous to the self-consistent cumulant expansion.
+% CHANGED: capitalization/grammar only; content is yours.
 % \subsubsection{Delocalized coupled-cluster theory}
 % The D2 ansatz is 
-% We compute the DCC ground state by considering the following processes of excitation out of the reference Hartree-fock reference. Then we apply the tangent-space formalism to compute the spectral functions. We use the nomenclature dCC-X-SY-(Z, A) To denote a method, which, For the ground state calculation is X order In the fermions with Y coupled electron-boson excitations. See this paper for more details. 
+% We compute the DCC ground state by considering the following processes of excitation out of the reference Hartree-fock reference. Then we apply the tangent-space formalism to compute the spectral functions. We use the nomenclature dCC-X-SY-(Z, A) To denote a method, which, For the ground state calculation is X order In the fermions with Y coupled electron-boson excitations. See this paper for more details.
 \section{Results}
 \subsection{Found basis. }
 To assess the accuracy of our methods, we Investigate their efficacy in computing the spectral function for finite sup[ercells] of the UEG at the bottom of the band, ie k=0, forward the exact answer has been shown to be given by CCSDT. Previous works have only investigated csc and PRC for this system and even the both methods agree on the location of the Cisco parti pope to with then point one electron ports, their prediction for the satellite for their system occur at vastly different binding energies. SC-PRC and BWs@+c with 2,2 and 4,0 predicts the quasiparticle feature to erroneously occur at a binding energy of 0.5, 0.8 , and 1 ev too hgigh. Interestingly all methods place their first satellite feature on the CCSD sidde of the exact answer. As we approach the TDL, we see that it becomes difficult to interpret. Compare BWS2 + C to the other methods because the location of the quasiparticle peak does not seem to converge. SC-PRC predicts a similar quasiparticle location and weight as IRC, but the satellite peak is slightly shifted towards higher binding energies, and more pronounced that htat of PRC; This is a point that we will return to later. 
