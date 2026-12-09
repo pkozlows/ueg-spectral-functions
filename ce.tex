@@ -49,6 +49,7 @@
 \newcommand{\Claude}[1]{{\color{purple}[Claude: #1]}}
 % claude feedback in red
 \newcommand{\claude}[1]{{\color{red}Claude review: #1}}
+% questions to joonho in green
 \DeclareMathOperator{\sgn}{sgn}
 %\usepackage{hyperref}% add hypertext capabilities
 %\usepackage[mathlines]{lineno}% Enable numbering of text and display math
@@ -321,15 +322,16 @@ with
 \end{equation}
 We solve this VIDE by following the same procedure outlined by Robinson. \todo{Add a sentence on the scaling of SC-RC.}
 \section{Results}
-\subsection{Finite supercells} % CHANGED: "Found basis" looked like a dictation error; rename if you meant something else
-To assess the accuracy of our methods, we first compute spectral functions at the bottom of the band ($k=0$) for finite supercells of the UEG. The exact answer may be obtained by EOM-CCSDT, but running EOM-CCSDT is only feasible computationally for supercells with up to 14 electrons in 19 orbitals, which is shown in Fig.~\ref{fig:k0_methods_3cells}a. % CHANGED: add panel labels (a)-(c) to the figure itself
-Previous work has only established qualitative similarity between EOM-CCSD and RC beyond this system size.
+\subsection{Finite basis} % CHANGED: "Found basis" looked like a dictation error; rename if you meant something else
+% We first compute spectral functions at the bottom of the band ($k=0$) for finite supercells of the UEG, converging towards the TDL+CBS. The exact answer may be obtained by EOM-CCSDT, which is only tractable for supercells with less than 14 electrons in 19 orbitals, which is shown in Fig.~\ref{fig:k0_methods_3cells}a. % CHANGED: add panel labels (a)-(c) to the figure itself
+% Previous work has compared EOM-CCSD and RC beyond this system size. It is expected that the separation between the quasiparticle and satellites should increase as we go towards larger system sizes. 
 
-\subsubsection{Quasiparticle peak}
-In the minimal supercell, EOM-CCSD and RC locate the quasiparticle (QP) peak within $\approx 0.1$~eV of EOM-CCSDT. % CHANGED: "UMC" is not in the figure; I assumed it meant the reference.
-Relative to the exact (EOM-CCSDT) QP peak height, EOM-CCSD overestimates the height of the peak by $\approx 0.11$~eV$^{-1}$, while RC underestimates it by $\approx 0.12$~eV$^{-1}$. % CHANGED: the figure does not support "CCSD is closer to the exact peak".
-SC-RC and BWs2+C predict sharper QP peaks relative to EOM-CCSD, and place the QP at too high a binding energy by $\approx 0.4$ (SC-RC), $0.7$ (BWs2+C$(2,2)$), and $0.9$~eV (BWs2+C$(4,0)$).
-At the largest supercell that we can do with EOM-CCSD in Fig.~\ref{fig:k0_methods_3cells}c, SC-RC agrees with EOM-CCSD and RC on the QP peak location up to 0.2 eV, but then becomes lower than that of CCSD, but it remains consistently higher than that of RC.
+% \subsubsection{Quasiparticle peak}
+% In the minimal supercell, EOM-CCSD and RC agree on the quasiparticle (QP) peak location within $\approx 0.1$~eV of EOM-CCSDT. % CHANGED: "UMC" is not in the figure; I assumed it meant the reference.
+% However, EOM-CCSD overestimates the height of the peak by $\approx 0.1$~eV$^{-1}$, while RC underestimates it by $\approx 0.1$~eV$^{-1}$. % CHANGED: the figure does not support "CCSD is closer to the exact peak".
+% SC-RC and BWs2+C predict sharper QP peaks even relative to EOM-CCSD, and place the QP at too high a binding energy by $\approx 0.4$ (SC-RC), $0.7$ (BWs2+C$(2,2)$), and $0.9$~eV (BWs2+C$(4,0)$).
+% At we approach the largest supercells that we can do with EOM-CCSD in Figs.~\ref{fig:k0_methods_3cells}bc, SC-RC agrees with EOM-CCSD and RC on the QP peak location up to 0.2 eV, but its height becomes lower than that of EOM-CCSD, while remaining consistently higher than that of RC.
+We first compute spectral functions for finite supercells of the UEG, converging towards the TDL+CBS in Fig.~\ref{fig:finite_akw}. The first thing that jumps out is that as we move towards the thermodynamic limit 
 The BWs2+C QP energy does not converge to a definite valueas the supercell size increases. We investigate this further in the Appendix \todo{Create this appendix. }
 
 \subsubsection{Satellite features}
@@ -345,19 +347,6 @@ BWs2+C is difficult to compare with the other methods in the larger supercells b
 \includegraphics{figs/k0_methods_3cells.png}
 \caption{\label{fig:k0_methods_3cells}Spectral functions at $k=0$ for supercells of (a) 14 electrons in 19 orbitals ($\eta=0.2$~eV), (b) 114 electrons in 485 orbitals ($\eta=0.8$~eV), and (c) 294 electrons in 619 orbitals ($\eta=0.8$~eV).} % CHANGED: broadening added; heights are not comparable between (a) and (b,c)
 \end{figure*}
-
-\section{Results}
-\subsection{Found basis. }
-To assess the accuracy of our methods, we first use them tocompute spectral functions for finite sup[ercells] of the UEG at the bottom of the band. The exact answer may be obtained by EOM-CCSDT, but this is tractable Only for the minimal supercell in \ref{fig:k0_methods_3cells}a.
-\subsubsection{Quasiparticle peak }
- For this supercell, we see that UMC, CCSD, and RC get the location of the quasiparticle peak correct to within  X eV \todo{Determine the exact number. } However, CCSD predicts a sharper peak relative to RC, which is more consistent with the exact answer. In this minimal supercell, SCRC predicts a sharper quasiparticle peak even than CCSD, but as we move toward the TDL, we see that SCRC begins to predict a less sharp quasiparticle peak relative to CCSD. However, even as we go towards the TDL, we see that SCRC manages to predict a height of the quasiparticle peak that is consistently higher than RC. This difficult-to-interpret BWS2+C QP peaks, As the quasiparticle location does not seem to converge to a certain value when moving towards the thermodynamic limit. We further investigate this phenomenon in the appendix. 
-\subsubsection{Settled features }
- In this minimal system, there is only one satellite peak. We see that EOM-CCSD and RC placed their first satellite on opposite sides of the exact tensor, with CCSD Predicting the more realistic sharper height.  It is interesting to see that, as we move towards the thermodynamic limit, the situation gets reversed, and that CCSD predicts a shorter satellite peak than both RC and SCRC. In general, as we approach the TDL, it is true that SC, compared to RC, predicts the first satellite at a higher binding energy, while, in general, predicting sharper quasiparticle and satellite peaks relative to the RC. This is consistent with what Robinson saw for the Holstein model: a self-consistent cumulant predicts more pronounced features than the ordinary cumulant in the TDL. We will return to this point later on. A comparison between BWS2+C and the other methods is difficult when moving toward the TDL because the peak positions don't seem to be converging to a certain value. However, we can see that BWS2+C obeys. Give the result typical of a result based on the cumulant expansion, in that it predicts a regularly spaced series of satellite peaks, with the spacing between the main quasiparticle and the first satellite landing at Y ev. \todo{Determine the exact number. } 
-. Previous works have only investigated ccsd and RC for this system. Although both methods agree to within on the location of the Quasiparticle peak, their predictions for its height, differs by 0.2 ev-1, And the prediction of the first satellite location differs by up to  for the satellite for their system occur at vastly different binding energies. SC-RC and BWs@+c with 2,2 and 4,0 predicts the quasiparticle feature to erroneously occur at a binding energy of 0.5, 0.8 , and 1 ev too hgigh. Interestingly all methods place their first satellite feature on the CCSD sidde of the exact answer. As we approach the TDL, we see that it becomes difficult to interpret. Compare BWS2 + C to the other methods because the location of the quasiparticle peak does not seem to converge. SC-RC predicts a similar quasiparticle location and weight as IRC, but the satellite peak is slightly shifted towards higher binding energies, and more pronounced that htat of RC; This is a point that we will return to later. 
-\begin{figure*}
-\includegraphics{figs/k0_methods_3cells.png}
-\caption{\label{fig:k0_methods_3cells}Spectral functions at $k=0$. We consider supercell sizes of (a) 14 electrons in 19 orbitals, (b) 114 electrons in 485 orbitals, and (c) 294 electrons in 619 orbitals.} %, the latter of which pushed the upper limit of a system tractable for CCSD.}
-\end{figure*}
 We can now explore what the spectrum looks like across the momentum spectrum. Note that the previous figures are just vertical slices of the presentfigure at $k/k_F$ = 0. The gray rectangles in the first and third rows indicate defined basis error, as when constructing the plane wave bases, the kinetic energy cutoff used was smaller than 2 $k/k_F$. In accordance with what was seen previously, SC-RC predicts more pronounced satellite features than RC. As seen in the previous figure, this does not necessarily come at the expense of transferring weight away from the quasiparticle peak, but rather the width of the SC RC peaks seems to be smaller than those of RC. SC, RC also seems to space its satellites with the larger distance than RC. Additionally, in figure \ref{fig:finite_akw}, we see A clear manifestation of the finite-size effect as the discontinuity between The location of the quasiparticle peak  below and above the Fermi surface. However, this finite-size effect vanishes as we move towards the TDL, as expected.  BWS2 + C seems to remove this discontinuity quicker than the RC-based methods. 
 \begin{figure*}
 \includegraphics{figs/finite_akw_rc_scrc_bws2c_22_bws2c_40.png}
@@ -371,19 +360,19 @@ Now we can assess the behavior of methods directly in the TDL in figure \ref{fig
 \end{figure*}
 Next, we can look at correlation energies predicted by each scheme across different Wigner-Seitz radii. To do so, we apply  the Galitski-McDowell 
 formulation as
-$$
-\begin{align*}
-E & =\frac{1}{2} \sum_{k \sigma} \lim _{t \rightarrow 0^{-}}\left[\partial_t-i \epsilon_k\right] G_k(t) \\
-& =\sum_k \int d \omega\left[\epsilon_k+\omega\right] A_k(\omega) .
-\end{align*}
-$$
+% $$
+% \begin{align*}
+% E & =\frac{1}{2} \sum_{k \sigma} \lim _{t \rightarrow 0^{-}}\left[\partial_t-i \epsilon_k\right] G_k(t) \\
+% & =\sum_k \int d \omega\left[\epsilon_k+\omega\right] A_k(\omega) .
+% \end{align*}
+% $$
 
-The correlation energy per particle is defined as $\epsilon_{\text {corr }}=$ $\left(E-E_{H F}\right) / N$, where the total Hartree-Fock energy is
-$$
-\begin{equation*}
-E_{H F}=\sum_k\left[\epsilon_k+\epsilon_k^x\right] \theta\left(k_F-k\right) 
-\end{equation*}
-$$
+% The correlation energy per particle is defined as $\epsilon_{\text {corr }}=$ $\left(E-E_{H F}\right) / N$, where the total Hartree-Fock energy is
+% $$
+% \begin{equation*}
+% E_{H F}=\sum_k\left[\epsilon_k+\epsilon_k^x\right] \theta\left(k_F-k\right) 
+% \end{equation*}
+% $$
 The self-consistent RC is qualitatively similar to its one-shot RC foundation. However, notably, add larger RPA values. The self-consistent method follows QMC more closely. \todo{How do we compute the chemical potential? Is it the HF or the SC-RC one?}
 \begin{figure*}
 \includegraphics{figs/eps_c.png}
