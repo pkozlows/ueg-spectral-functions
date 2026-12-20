@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.3.3)  15 DEC 2026 22:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.3.3)  20 DEC 2026 09:01
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -404,95 +404,89 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 Package natbib Warning: Citation `TODO' on page 2 undefined on input line 226.
 
 
-Package natbib Warning: Citation `TODO' on page 2 undefined on input line 253.
+Package natbib Warning: Citation `TODO' on page 2 undefined on input line 254.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 256.
+(hyperref)                removing `math shift' on input line 257.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 256.
+(hyperref)                removing `subscript' on input line 257.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 256.
+(hyperref)                removing `subscript' on input line 257.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 256.
+(hyperref)                removing `math shift' on input line 257.
 
 [2]
-
-Package natbib Warning: Citation `kas2014' on page 3 undefined on input line 285.
-
-
-Underfull \hbox (badness 1960) in paragraph at lines 289--291
+Underfull \hbox (badness 1960) in paragraph at lines 291--293
 []\OT1/cmr/m/n/10 For many decades, self-consistent MBPT in the
  []
 
 
-Package natbib Warning: Citation `TODO' on page 3 undefined on input line 292.
+Package natbib Warning: Citation `TODO' on page 3 undefined on input line 294.
 
 
-Package natbib Warning: Citation `TODO' on page 3 undefined on input line 292.
+Package natbib Warning: Citation `TODO' on page 3 undefined on input line 294.
 
 
-Package natbib Warning: Citation `TODO' on page 3 undefined on input line 292.
+Package natbib Warning: Citation `TODO' on page 3 undefined on input line 294.
 
 [3]
-<figs/k0_methods_3cells.png, id=151, 455.301pt x 390.258pt>
+<figs/k0_methods_3cells.png, id=148, 455.301pt x 390.258pt>
 File: figs/k0_methods_3cells.png Graphic file (type png)
 <use figs/k0_methods_3cells.png>
-Package pdftex.def Info: figs/k0_methods_3cells.png  used on input line 370.
+Package pdftex.def Info: figs/k0_methods_3cells.png  used on input line 387.
 (pdftex.def)             Requested size: 455.29988pt x 390.25703pt.
-<figs/tdl_akw_quad_eta0.05_ev.png, id=154, 459.99855pt x 491.79735pt>
+<figs/tdl_akw_quad_eta0.05_ev.png, id=151, 459.99855pt x 491.79735pt>
 File: figs/tdl_akw_quad_eta0.05_ev.png Graphic file (type png)
 <use figs/tdl_akw_quad_eta0.05_ev.png>
-Package pdftex.def Info: figs/tdl_akw_quad_eta0.05_ev.png  used on input line 381.
+Package pdftex.def Info: figs/tdl_akw_quad_eta0.05_ev.png  used on input line 398.
 (pdftex.def)             Requested size: 459.99742pt x 491.79614pt.
- [4]
-<figs/eps_c.png, id=162, 433.62pt x 303.534pt>
+<figs/eps_c.png, id=152, 433.62pt x 303.534pt>
 File: figs/eps_c.png Graphic file (type png)
 <use figs/eps_c.png>
-Package pdftex.def Info: figs/eps_c.png  used on input line 396.
+Package pdftex.def Info: figs/eps_c.png  used on input line 413.
 (pdftex.def)             Requested size: 433.61894pt x 303.53325pt.
-<figs/nk_rs4.png, id=163, 462.528pt x 317.988pt>
+<figs/nk_rs4.png, id=153, 462.528pt x 317.988pt>
 File: figs/nk_rs4.png Graphic file (type png)
 <use figs/nk_rs4.png>
-Package pdftex.def Info: figs/nk_rs4.png  used on input line 400.
+Package pdftex.def Info: figs/nk_rs4.png  used on input line 417.
 (pdftex.def)             Requested size: 462.52686pt x 317.98721pt.
- [5 <./figs/k0_methods_3cells.png>]
-Overfull \hbox (19.73645pt too wide) detected at line 520
+ [4]
+Overfull \hbox (19.73645pt too wide) detected at line 538
 []
  []
 
-[6 <./figs/tdl_akw_quad_eta0.05_ev.png>]
 No file ce.bbl.
 
 Package natbib Warning: There were undefined citations.
 
-[7 <./figs/eps_c.png>] [8 <./figs/nk_rs4.png>] (./ce.aux)
+[5 <./figs/k0_methods_3cells.png>] [6 <./figs/tdl_akw_quad_eta0.05_ev.png>] [7 <./figs/eps_c.png>] [8 <./figs/nk_rs4.png>] (./ce.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
  ***********
 Package rerunfilecheck Info: File `ce.out' has not changed.
-(rerunfilecheck)             Checksum: 6594FBF0D13614960A07497675C1ACF3;3250.
+(rerunfilecheck)             Checksum: 89A7FF2677F7E61F7AA6442381F4D2E1;3284.
  ) 
 Here is how much of TeX's memory you used:
- 12250 strings out of 474116
- 181709 string characters out of 5743683
+ 12240 strings out of 474116
+ 181584 string characters out of 5743683
  1965187 words of memory out of 5000000
- 34399 multiletter control sequences out of 15000+600000
+ 34394 multiletter control sequences out of 15000+600000
  569104 words of font info for 76 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,16n,79p,1674b,518s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msam7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on ce.pdf (8 pages, 968380 bytes).
+ 75i,16n,79p,1412b,518s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msam7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
+Output written on ce.pdf (8 pages, 957481 bytes).
 PDF statistics:
- 314 PDF objects out of 1000 (max. 8388607)
- 245 compressed objects within 3 object streams
- 58 named destinations out of 1000 (max. 500000)
+ 301 PDF objects out of 1000 (max. 8388607)
+ 234 compressed objects within 3 object streams
+ 53 named destinations out of 1000 (max. 500000)
  165 words of extra memory for PDF output out of 10000 (max. 10000000)
 
