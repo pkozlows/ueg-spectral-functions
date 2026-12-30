@@ -148,79 +148,78 @@
 % In Sec.~\ref{sec:results}, we use the aforementioned methods to compute spectral functions. Finally, in Sec.~\ref{sec:conclusions}, we discuss our findings and and propose future directions.
 \section{Theory}
 \label{sec:theory} % CHANGED: label moved directly after \section
-We compute spectral functions of the uniform electron gas (UEG) at a Wigner--Seitz radius of $r_s = 4$, a bellwether system for theoretical methods in the solid state. Practically, this is because this density is that of simple alkali metals such as sodium. Theoretically, it is because the UEG at $r_s = 4$ lies outside the perturbative regime. In what follows, $i,j,\ldots$ and $a,b,\ldots$ denote momentum indices below and above the Fermi level, respectively, while $p,q,\ldots$ denote general momentum indices. A momentum state $p$ is within the Fermi sphere if its wavevector $\bm{K}_p$ satisfies $|\mathbf{K}_p|<k_{\rm F}$, where $k_{\rm F}$ is the Fermi wavevector. At zero temperature, we can write the occupation as $n_p=\theta(k_{\rm F}-|\mathbf{K}_p|)$. We work in the spin-restricted formalism, with proper self-energies, and with retarded quantities throughout, unless otherwise stated. We use atomic units throughout. In finite supercells of the UEG, the two-electron integrals are
+We compute spectral functions of the uniform electron gas (UEG) at a Wigner--Seitz radius of $r_s = 4$, a bellwether system for theoretical methods in the solid state. Practically, this is because this density is that of simple alkali metals such as sodium. Theoretically, it is because the UEG at $r_s = 4$ lies outside the perturbative regime. In the UEG, we work in a basis of plane--waves, each associated with a momentum. For a given momentum index $p$, we denote its associated wave vector by $\bm{p}$. $p$ is within the Fermi sphere if $|\mathbf{p}|<k_{\rm F}$, where $k_{\rm F}$ is the Fermi wavevector. We define the occupation number of state $p$ through the spectral function $A_{\mathbf{p}}(\omega)$ as $n_{\mathbf{p}}[A]=\int_{-\infty}^{\mu}A_{\mathbf{p}}(\omega)\,d\omega$, where the chemical potential $\mu$ is fixed by the number of electrons, $N=2\sum_{\mathbf{p}}n_{\mathbf{p}}[A]$. In the non-interacting limit, at zero temperature, $n^0_{\mathbf{p}}=\theta(k_{\rm F}-|\mathbf{p}|)$. We work in the spin-restricted formalism, with proper self-energies, and with retarded quantities throughout, unless otherwise stated. We use atomic units throughout.
+
+In finite supercells of the UEG, there are $N_O=N/2$ and $N_V=M-N_O$ momenta below and above the Fermi level, respectively, where $M$ is the number of plane-wave orbitals. In what follows, $i,j,\ldots$ and $a,b,\ldots$ denote momenta below and above the Fermi level, respectively, while $p,q,\ldots$ denote general momenta. The index $k$ is reserved for the target state of the spectral function, which may be occupied or virtual.
+In the standard Ewald convention, the two-electron integrals are
 \begin{equation}
-(pq|rs)= v(\mathbf{K}_p-\mathbf{K}_q)\,\delta_{\mathbf{K}_p-\mathbf{K}_q,\,\mathbf{K}_s-\mathbf{K}_r}\left(1-\delta_{\mathbf{K}_p,\mathbf{K}_q}\right),
+(\mathbf{p}\mathbf{q}|\mathbf{r}\mathbf{s})= v(\mathbf{p}-\mathbf{q})\,\delta_{\mathbf{p}-\mathbf{q},\,\mathbf{s}-\mathbf{r}}\left(1-\delta_{\mathbf{p},\mathbf{q}}\right),
 \end{equation}
 % CHANGED: Eq. (1) written as a function of the transfer, so v(q) is reused below.
-where $\mathbf{K}_p$ is the wavevector of state $p$, $v(\mathbf{Q})=\frac{4\pi}{V|\mathbf{Q}|^2}$ is the Fourier-transformed Coulomb interaction, and $V$ is the volume of the supercell \todo{Add definition for N here}.
-\claude{Proposed: ``\ldots and $V=N\cdot\frac{4\pi}{3}r_s^3$ is the volume of a supercell containing $N$ electrons in $N_{\rm orb}$ plane-wave orbitals, $N_O=N/2$ of them occupied and $N_V=N_{\rm orb}-N_O$ empty.'' $N$ is the electron count (it is what $E/N$ divides by). All scalings below are quoted in $N$ at a fixed ratio $N_{\rm orb}/N$, so $N_{\rm orb}\propto N$.}
-\todo{Change all k to p indices.}
-\claude{Two suggestions instead of a global $k\to p$ swap. (i) Reserve $k$: after ``$p,q,\ldots$ denote general momentum indices'' add ``The index $k$ is reserved for the target state of the spectral function, which may be occupied or virtual.'' (ii) Make the vector arithmetic explicit. In the UEG every orbital is a plane wave, so label it by its wavevector in bold, $\mathbf p\equiv\mathbf K_p$, and drop $\mathbf K_p$. Then $G_{\mathbf k-\mathbf Q}$ and $n_{\mathbf k-\mathbf Q}$ plainly mean ``the orbital whose wavevector is $\mathbf k-\mathbf Q$'', and Eq.~(1) reads $(\mathbf p\mathbf q|\mathbf r\mathbf s)=v(\mathbf p-\mathbf q)\,\delta_{\mathbf p-\mathbf q,\,\mathbf s-\mathbf r}(1-\delta_{\mathbf p\mathbf q})$, the Fermi sphere is $|\mathbf p|<k_{\rm F}$, and $\Delta_{kp\nu}$ becomes $\Delta_{\mathbf k,\mathbf k-\mathbf Q,\nu}$. Your appendix already writes $G_{\mathbf k-\mathbf Q}$; this makes Sec.~II and Eqs.~(\ref{eq:Wcal})--(\ref{eq:cumulant-final}) match it (currently they write $n_{k-Q}$, $G_{k-Q}$, $\mathcal W_{k,Q}$ in non-bold).}
-We will denote the non-interacting and interacting Green's functions for a momentum state $k$, as $G^0_k$ and $G_k$, respectively.
-In the frequency domain, $G^0_k(\omega)=(\omega-\varepsilon_k^{0}+i0^+)^{-1}$, where in the UEG $\varepsilon_k^{0}=\frac{\bm{K}_k^2}{2}$.
-The exchange and correlation self-energies together form the total self-energy as $\Sigma_k(\omega)=\Sigma_k^x+\Sigma_k^c(\omega)$. \todo{Define the form of the exchange self-energy?}
-\claude{Yes, define it once here: $\Sigma^x_k=-\sum_i (ki|ik) - n_k\,v_M = -\sum_{i\neq k} v(\mathbf K_k-\mathbf K_i) - n_k\,v_M$, with $\varepsilon^{\rm HF}_k=\varepsilon^0_k+\Sigma^x_k$. The Madelung constant $v_M$ ($=\alpha_0/L$, the probe-charge Ewald head) is needed because Eq.~(1) drops $\mathbf Q=0$; a charged (removal) excitation keeps it, which we verified exactly against Slater--Condon energies of the $N-1$ determinant. In the TDL $v_M\to0$ and $\Sigma^x_k=-\frac{k_{\rm F}}{\pi}\left[1+\frac{1-x^2}{2x}\ln\left|\frac{1+x}{1-x}\right|\right]$, $x=|\mathbf k|/k_{\rm F}$. Also, line ``$\varepsilon^{\rm HF}_k=\epsilon^0_k+\Sigma^x_k$'' below mixes $\epsilon$ and $\varepsilon$; use $\varepsilon$ throughout (the GM section uses $\epsilon_k$ too).}
+where $v(\mathbf{Q})=\frac{4\pi}{V|\mathbf{Q}|^2}$ is the Fourier-transformed Coulomb interaction with $V=\frac{4\pi}{3}r_s^3N$ the volume of the supercell.
+% \claude{Proposed: ``\ldots and $V=N\cdot\frac{4\pi}{3}r_s^3$ is the volume of a supercell containing $N$ electrons in $N_{\rm orb}$ plane-wave orbitals, $N_O=N/2$ of them occupied and $N_V=N_{\rm orb}-N_O$ empty.'' $N$ is the electron count (it is what $E/N$ divides by). All scalings below are quoted in $N$ at a fixed ratio $N_{\rm orb}/N$, so $N_{\rm orb}\propto N$.}
+
+We will denote the non-interacting and interacting Green's functions for a momentum state $\mathbf{k}$, as $G^0_{\mathbf{k}}$ and $G_{\mathbf{k}}$, respectively.
+In the frequency domain, $G^0_{\mathbf{k}}(\omega)=(\omega-\varepsilon_{\mathbf{k}}^{0}+i0^+)^{-1}$, where in the UEG $\varepsilon_{\mathbf{k}}^{0}=\frac{|\mathbf{k}|^2}{2}$.
+The exchange and correlation self-energies together form the total self-energy as $\Sigma_{\mathbf{k}}(\omega)=\Sigma_{\mathbf{k}}^x+\Sigma_{\mathbf{k}}^c(\omega)$. The exchange self-energy is given by $\Sigma_{\mathbf{k}}^x=-\sum_{i} (\mathbf{k}\mathbf{i}|\mathbf{i}\mathbf{k}) - n_{\mathbf{k}}\,v_M$, where $v_M$ is the Madelung constant for a cubic supercell, while the correlation self-energy takes on some approximate form.
 %  \Claude{You never write $\Sigma^x_k$ explicitly, yet it enters $G^{\rm HF}$ and $C_k$. Give it, e.g.\ $\Sigma^x_k=-\sum_i (ki|ik)$ in your integral notation (check sign and conventions), and state $\varepsilon^{\rm HF}_k=\varepsilon^0_k+\Sigma^x_k$.}
- The Dyson equation solves for $G_k$ in the frequency domain as
+ The Dyson equation solves for $G_{\mathbf{k}}$ in the frequency domain as
 \begin{equation}
-G_k(\omega) = G^0_k(\omega) + G^0_k(\omega)\,\Sigma_k(\omega)\,G_k(\omega).
+G_{\mathbf{k}}(\omega) = G^0_{\mathbf{k}}(\omega) + G^0_{\mathbf{k}}(\omega)\,\Sigma_{\mathbf{k}}(\omega)\,G_{\mathbf{k}}(\omega).
 \label{eq:dyson}
 \end{equation}
-To arrive at a tractable closure for Eq.~\eqref{eq:dyson}, one commonly conducts a perturbative expansion of $\Sigma_k(\omega)$, truncating at lowest order in the interaction. If this expansion is conducted in terms of the bare or screened interaction, this yields the second-Born or $GW$ self-energy, respectively. Although such a truncated expansion treats the lowest-order self-energy diagram exactly, it neglects higher-order diagrams. It has been shown that this approach \emph{does not} capture satellite features in the spectral function.
-In contrast, cumulant methods determine $G_k$ in the time domain as
+To arrive at a tractable closure for Eq.~\eqref{eq:dyson}, one commonly conducts a perturbative expansion of $\Sigma_{\mathbf{k}}(\omega)$, truncating at lowest order in the interaction. If this expansion is conducted in terms of the bare or screened interaction, this yields the second-Born or $GW$ self-energy, respectively. Although such a truncated expansion treats the lowest-order self-energy diagram exactly, it \emph{neglects higher-order diagrams}. It has been shown that this approach {does not} capture satellite features in the spectral function.
+In contrast, cumulant methods determine $G_{\mathbf{k}}$ in the time domain as
 \begin{align}
-G_k(t) &= G_k^{0}(t)\, e^{C_k(t)},
+G_{\mathbf{k}}(t) &= G_{\mathbf{k}}^{0}(t)\, e^{C_{\mathbf{k}}(t)},
 \label{eq:cumulant}
 \end{align}
-where $G^0_k(t)=-i\,\theta(t)\,e^{-i\varepsilon_k^{0} t}$ and we introduce the cumulant function $C_k(t)=-i\Sigma_k^x t + \tilde{C}_k(t)$.
+where $G^0_{\mathbf{k}}(t)=-i\,\theta(t)\,e^{-i\varepsilon_{\mathbf{k}}^{0} t}$ and we introduce the cumulant function $C_{\mathbf{k}}(t)=-i\Sigma_{\mathbf{k}}^x t + \tilde{C}_{\mathbf{k}}(t)$.
 %  with $\tilde{C}_k(t)$ the dynamical cumulant.
 % By making a Taylor expansion of the exponential function in Eq.~\eqref{eq:cumulant} and
 %   equating it to the perturbative expansion of Eq.~\eqref{eq:dyson} at lowest-order
 % in the interaction strength, one arrives at the Landau form for the second-order dynamical cumulant,
 To lowest order in the interaction strength, the dynamical cumulant is given by
 \begin{equation}
-  \tilde{C}_k(t) = \int d\omega\, \frac{\beta_k(\omega)}{\omega^2}
+  \tilde{C}_{\mathbf{k}}(t) = \int d\omega\, \frac{\beta_{\mathbf{k}}(\omega)}{\omega^2}
   \left(e^{-i\omega t} + i\omega t - 1\right).
 \label{eq:2c}
 \end{equation}
-Eq.~\eqref{eq:2c}, commonly known as the Landau form for the cumulant, has some desirable properties. Apart from predicting a non-negative spectral function with unit norm, the Landau form guarantees that the centroid of the spectral function occurs at the Hartree--Fock energy $\varepsilon_k^{\rm HF} = \epsilon^0_k+\Sigma^x_k$.
-Now, all self-energy diagrams are treated approximately, due to the exponential resummation of the perturbation series. It has been shown that this approach \emph{does} capture satellite features in the spectral function. We will start this work by exploring different forms for $\beta_k(\omega)$.
+Eq.~\eqref{eq:2c}, commonly known as the Landau form of the second-order cumulant, has some desirable properties. Apart from predicting a non-negative spectral function with unit norm, the Landau form guarantees that the centroid of the spectral function occurs at the Hartree--Fock energy $\varepsilon_{\mathbf{k}}^{\rm HF} = \varepsilon^0_{\mathbf{k}}+\Sigma^x_{\mathbf{k}}$.
+Now, \emph{all self-energy diagrams are treated approximately}, due to the exponential resummation of the perturbation series. It has been shown that this approach {does} capture satellite features in the spectral function. We will begin by exploring different forms for $\beta_{\mathbf{k}}(\omega)$.
 
 \subsection{Cumulant expansions in the bare interaction}
 First, we explore cumulant approximations that use the bare interaction $v$ as the perturbation parameter.
 Define the $k$th diagonal element of the second-Born self-energy \emph{evaluated at} the vector $\bm{\varepsilon}$ of single-particle energies as
 \begin{align}
-  {\Sigma}^{(2)}_{k}[\bm{\varepsilon}](\omega)&= \underbrace{\sum_{iab} \frac{\mathcal{K}_{ki}^{ab}}{\omega + {\varepsilon}_i - {\varepsilon}_a - {\varepsilon}_b + i0^+}}_{\Sigma_{kk}^{(2),\rm 2p1h}[\bm{\varepsilon}](\omega)} \nonumber\\&
- + \underbrace{\sum_{ija} \frac{\mathcal{K}_{ij}^{ka}}{\omega + {\varepsilon}_a - {\varepsilon}_i - {\varepsilon}_j + i0^+}}_{\Sigma_{kk}^{(2),\rm 2h1p}[\bm{\varepsilon}](\omega)},
+  {\Sigma}^{(2)}_{\mathbf{k}}[\bm{\varepsilon}](\omega)&= \underbrace{\sum_{iab} \frac{\mathcal{K}_{\mathbf{k}i}^{ab}}{\omega + {\varepsilon}_i - {\varepsilon}_a - {\varepsilon}_b + i0^+}}_{\Sigma_{\mathbf{k}\mathbf{k}}^{(2),\rm 2p1h}[\bm{\varepsilon}](\omega)} \nonumber\\&
+ + \underbrace{\sum_{ija} \frac{\mathcal{K}_{ij}^{\mathbf{k}a}}{\omega + {\varepsilon}_a - {\varepsilon}_i - {\varepsilon}_j + i0^+}}_{\Sigma_{\mathbf{k}\mathbf{k}}^{(2),\rm 2h1p}[\bm{\varepsilon}](\omega)},
 \end{align}
-where $\mathcal{K}_{pq}^{rs} = (pr|qs) \left[ 2(pr|qs)-(ps|qr) \right]$.
+where $\mathcal{K}_{\mathbf{p}\mathbf{q}}^{\mathbf{r}\mathbf{s}} = (\mathbf{p}\mathbf{r}|\mathbf{q}\mathbf{s}) \left[ 2(\mathbf{p}\mathbf{r}|\mathbf{q}\mathbf{s})-(\mathbf{p}\mathbf{s}|\mathbf{q}\mathbf{r}) \right]$.
 Second-Born theory postulates that the Dyson equation may be approximated to second order in $v$ as
 \begin{equation}
-G^{-1}_k(\omega)\approx \left( G^{\rm HF}_k(\omega)\right)^{-1} - {\Sigma}^{(2)}_{kk}[\bm{\varepsilon}^{\rm HF}](\omega),
+G^{-1}_{\mathbf{k}}(\omega)\approx \left( G^{\rm HF}_{\mathbf{k}}(\omega)\right)^{-1} - {\Sigma}^{(2)}_{\mathbf{k}\mathbf{k}}[\bm{\varepsilon}^{\rm HF}](\omega),
 \label{eq:dyson_born}
 \end{equation}
-where $G^{\rm HF}_k(\omega)=(\omega-\varepsilon^{\rm HF}_k+i0^+)^{-1}$ is the Hartree--Fock (HF) Green's function and $\bm{\varepsilon}^{\rm HF}$ is the vector of HF energies. This is analogous to a second-order M{\o}ller--Plesset (MP2) partitioning. This formalism admits a dynamical cumulant of the Landau form in Eq.~\eqref{eq:2c}, which we refer to as 2+C, with $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} \Sigma_{kk}^{(2)}[\bm{\varepsilon}^{\rm HF}](\omega + \varepsilon_k^{\rm HF})\right|$. Since MP2 diverges for metals in the thermodynamic limit (TDL), 2+C has not been explored for the UEG, for good reason.
+where $G^{\rm HF}_{\mathbf{k}}(\omega)=(\omega-\varepsilon^{\rm HF}_{\mathbf{k}}+i0^+)^{-1}$ is the Hartree--Fock (HF) Green's function and $\bm{\varepsilon}^{\rm HF}$ is the vector of HF energies. This is analogous to a second-order M{\o}ller--Plesset (MP2) partitioning. This formalism admits a dynamical cumulant of the Landau form in Eq.~\eqref{eq:2c}, which we refer to as 2+C, with $\beta_{\mathbf{k}}(\omega) = \frac{1}{\pi}\left|\operatorname{Im} \Sigma_{\mathbf{k}\mathbf{k}}^{(2)}[\bm{\varepsilon}^{\rm HF}](\omega + \varepsilon_{\mathbf{k}}^{\rm HF})\right|$. Since MP2 diverges for metals in the thermodynamic limit (TDL), 2+C has not been explored for the UEG, for good reason.
 
 We therefore consider the size-consistent, second-order Brillouin--Wigner (BWs2) partitioning, where
 \begin{equation}
-G^{-1}_k(\omega)\approx \big({G^{0'}_k}(\omega)\big)^{-1} - {\Sigma}^{\mathrm{eff}}_{kk}(\omega).
+G^{-1}_{\mathbf{k}}(\omega)\approx \big({G^{0'}_{\mathbf{k}}}(\omega)\big)^{-1} - {\Sigma}^{\mathrm{eff}}_{\mathbf{k}\mathbf{k}}(\omega).
 \label{eq:dyson_bws2}
 \end{equation}
 Such a scheme has been suggested in previous works.
 The renormalized BWs2 reference Green's function is,
 \begin{equation}
-{G^{0'}_k}(\omega)
+{G^{0'}_{\mathbf{k}}}(\omega)
 \equiv
-\big(\left(G^{\rm{HF}}_k(\omega)\right)^{-1} +( \underbrace{\alpha_1 \mathbf{\Lambda}^O \oplus \alpha_2 \mathbf{\Lambda}^V)_{kk}}_{{\Lambda}_{k}} \big)^{-1},
+\big(\left(G^{\rm{HF}}_{\mathbf{k}}(\omega)\right)^{-1} -( \underbrace{\alpha_1 \mathbf{\Lambda}^O \oplus \alpha_2 \mathbf{\Lambda}^V)_{\mathbf{k}\mathbf{k}}}_{{\Lambda}_{\mathbf{k}}} \big)^{-1},
 \end{equation}
 % CHANGED: underbrace folded into the sentence; defined with "\equiv" once.
-with $\Lambda^O_{ii}=\frac{1}{2}\Sigma_{ii}^{(2),\rm 2p1h}[\bm{\tilde{\varepsilon}}](\tilde{\varepsilon}_i)$ and $\Lambda^V_{aa}=\frac{1}{2}\Sigma_{aa}^{(2),\rm{2h1p}}[\bm{\tilde{\varepsilon}}](\tilde{\varepsilon}_a)$. $\alpha_1$ and $\alpha_2$ are a set of free parameters, whose purpose is to be empirically optimized. The Dyson equation must remain unchanged by the choice of partition, so ${\Sigma}^{\mathrm{eff}}_{kk}(\omega) \equiv {\Sigma}^{(2)}_{kk}[\bm{\tilde{\varepsilon}}](\omega) + {\Lambda}_{kk}$.
-The regularizer $\bm{\Lambda}$ and the vector of BWs2 energies $\bm{\tilde{\varepsilon}}$ depend on each other. Thus, self-consistent iteration is required to determine both quantities. \todo{Comment on the average number of cycles}, each scaling as $O(N^5)$.
-\claude{Proposed replacement of the sentence: ``Thus, self-consistent iteration is required to determine both quantities; it converges in 8--30 cycles (mean 17) for $(2,2)$ and 9--34 (mean 19) for $(4,0)$ across our supercells of 54--10082 electrons, the count growing slowly with $N$. Each cycle requires only the diagonal elements $\Sigma^{(2)}_{kk}$. In the 2p1h sum over $(i,a,b)$, momentum conservation $\mathbf k+\mathbf i=\mathbf a+\mathbf b$ fixes $\mathbf b$, so one diagonal element costs $O(N_ON_V)$ and all of them cost $O(N_{\rm orb}N_ON_V)=O(N^3)$ (the 2h1p sum is cheaper). Because $\Sigma^{(2)}_{kk}$ is the same for every $\mathbf k$ in a star (defined below), we evaluate one representative per star, reducing the cost by up to $48\times$.'' Numbers from the production logs (\texttt{ueg/10/convergence\_tests/bws2pw/*/run\_a\{22,40\}\_*.log}): 54e 8/9 cycles, 114e 13/14, 922e 18/20, 2042e 22/25, 10082e 30/34. Wall time 59~s (0.17~GB) at 922e3887o, including the four cumulant variants. $O(N^5)$ is the cost of the full, non-momentum-conserving matrix, so drop it.}
+with $\Lambda^O_{ii}=\frac{1}{2}\Sigma_{ii}^{(2),\rm 2p1h}[\bm{\tilde{\varepsilon}}](\tilde{\varepsilon}_i)$ and $\Lambda^V_{aa}=\frac{1}{2}\Sigma_{aa}^{(2),\rm{2h1p}}[\bm{\tilde{\varepsilon}}](\tilde{\varepsilon}_a)$. $\alpha_1$ and $\alpha_2$ are a set of free parameters, whose purpose is to be empirically optimized. The Dyson equation must remain unchanged by the choice of partition, so ${\Sigma}^{\mathrm{eff}}_{\mathbf{k}\mathbf{k}}(\omega) \equiv {\Sigma}^{(2)}_{\mathbf{k}\mathbf{k}}[\bm{\tilde{\varepsilon}}](\omega) - {\Lambda}_{\mathbf{k}\mathbf{k}}$.
+The regularizer $\bm{\Lambda}$ and the vector of BWs2 energies $\bm{\tilde{\varepsilon}}$ depend on each other. Thus, a self-consistent iteration is required to determine both quantities; In this work, an average of 17 cycles were needed, each scaling as $O(N^3)$.
 % TODO: confirm scaling. All diagonal elements cost O(N^4) generically (roughly O(N^3) in the UEG, since momentum conservation fixes b); O(N^5) is the full-matrix cost.
-A Landau form akin to Eq.~\eqref{eq:2c} may again be derived, now with $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} {\Sigma}^{(2)}_{kk}[\bm{\tilde{\varepsilon}}](\omega + \tilde{\varepsilon}_k)\right|$. Note that the cumulant kernel depends on $\Sigma^{(2)}$ instead of $\Sigma^{\rm eff}$, because the ${\Lambda}_{k}$ in $\Sigma^{\rm eff}_{k}$ cancels with the $\Lambda_{k}$ in $G^{0'}_k$; this is what allows us to write the BWs2+C Green's function in the form of Eq.~\eqref{eq:cumulant} without any reference to $G^{0'}_k$. \todo{Figure out how to word this sentence better.}
-\claude{Proposed: ``Because $\Lambda_k$ is static and real, it contributes nothing to $\operatorname{Im}\Sigma^{\rm eff}_{kk}$, so the cumulant kernel involves $\Sigma^{(2)}$ alone. $\Lambda_k$ enters only through the energies $\tilde{\bm\varepsilon}$ at which $\Sigma^{(2)}$ is evaluated, and the BWs2+C Green's function takes the form of Eq.~\eqref{eq:cumulant} with no reference to $G^{0'}_k$.'' (This is also why the BWs2+C centroid sits at $\varepsilon^{\rm HF}_k$, as you use in Sec.~III.)}
+A Landau form akin to Eq.~\eqref{eq:2c} may again be derived, now with $\beta_{\mathbf{k}}(\omega) = \frac{1}{\pi}\left|\operatorname{Im} {\Sigma}^{(2)}_{\mathbf{k}\mathbf{k}}[\bm{\tilde{\varepsilon}}](\omega + \tilde{\varepsilon}_{\mathbf{k}})\right|$. Note that the cumulant kernel depends on $\Sigma^{(2)}$ instead of $\Sigma^{\rm eff}$, because the regularizer ${\Lambda}_{\mathbf{k}}$ in $\Sigma^{\rm eff}_{\mathbf{k}}$ cancels with the $\Lambda_{\mathbf{k}}$ in $G^{0'}_{\mathbf{k}}$; this is what allows us to write the BWs2+C Green's function in the form of Eq.~\eqref{eq:cumulant} without any reference to $G^{0'}_{\mathbf{k}}$. 
 %In other words, the BWs2+C Green's function can also be expressed as
 % \begin{equation}
 % G_k(t) = G^{\rm HF}_k(t)\, e^{\tilde{C}_k(t)},
@@ -229,58 +228,53 @@ A Landau form akin to Eq.~\eqref{eq:2c} may again be derived, now with $\beta_k(
 
 When $\alpha_1 = \alpha_2 = 0$, we recover 2+C.
  The choice $\alpha_1 = \alpha_2 = 2$ yields mosaic coupled-cluster doubles, while $\alpha_1 = 4,\alpha_2 = 0$ has been shown to optimize chemical accuracy on molecular test sets~\cite{TODO}. We explore the latter two parametrizations, which we refer to as BWs2+C $(\alpha_1,\alpha_2)$.
-\claude{Convention check, worth one footnote: $(\alpha_1,\alpha_2)$ here are in the normalisation $\Lambda^O=\tfrac12\Sigma^{(2),\rm 2p1h}$ of this text. Our C++ code (file tokens \texttt{a12}, \texttt{a11\_a21}) builds $\Lambda^O$ without the $\tfrac12$, so code $\alpha$ = text $\alpha/2$. The figures use the text convention.}
 
 \subsection{Cumulant expansions in the screened interaction}
 Next, we explore cumulant approximations that use the screened interaction $W$ as the perturbation parameter.
 
 \subsubsection{Screened interaction}
-$W$ is typically obtained from the direct random phase approximation (dRPA) on top of a non-interacting reference, which in the UEG is the set of kinetic energies $\{\varepsilon_k^{0}\}$. For the UEG, in the TDL $W$ admits an analytic form \todo{What is this form?}\claude{Left for later, as you asked. For when you want it: it is the Lindhard--RPA form $W(\mathbf q,\omega)=v(\mathbf q)/[1-v(\mathbf q)\chi_0^{\rm L}(\mathbf q,\omega)]$, which our continuum TDL code already evaluates in closed form.}, while in a finite supercell, $W$ is obtained by solution of the Casida equation
-\begin{equation}
-\begin{pmatrix} \mathbf{A} & \mathbf{B} \\ -\mathbf{B} & -\mathbf{A} \end{pmatrix}
-\begin{pmatrix} \mathbf{X} \\ \mathbf{Y} \end{pmatrix}
-=
-\begin{pmatrix} \mathbf{X} \\ \mathbf{Y} \end{pmatrix} \mathbf{\Omega},
-\label{eq:casida}
+$W$ is typically obtained from the direct random phase approximation (dRPA) on top of a non-interacting reference, which in the UEG is the set of kinetic energies $\{\varepsilon_{\mathbf{k}}^{0}\}$. For the UEG, in the TDL $W$ admits an analytic form. In a finite supercell, $W$ is represented by a discrete set of quasibosonic modes $\nu$ for each momentum transfer $\mathbf{Q}$. Defining $\mathcal{P}_{\mathbf{Q}}=\{(i,a):\mathbf{a}-\mathbf{i}=\mathbf{Q}\}$ (with $|\mathcal{P}_{\mathbf{Q}}| \le N_O$), the frequencies $\Omega_\nu(\mathbf{Q})$ may be obtained by solution of the secular equation
+% \begin{equation}
+% \begin{pmatrix} \mathbf{A} & \mathbf{B} \\ -\mathbf{B} & -\mathbf{A} \end{pmatrix}
+% \begin{pmatrix} \mathbf{X} \\ \mathbf{Y} \end{pmatrix}
+% =
+% \begin{pmatrix} \mathbf{X} \\ \mathbf{Y} \end{pmatrix} \mathbf{\Omega},
+% \label{eq:casida}
+% \end{equation}
+% where $\bm{A}$ and $\bm{B}$ have the matrix elements
+% \begin{align}
+%     A_{ia,jb} &= \delta_{ij}\delta_{ab}\left(\varepsilon_a^{0}-\varepsilon_i^{0}\right) + 2(\bm{i}\bm{a}|\bm{b}\bm{j})\\
+%     B_{ia,jb} &= 2(\bm{i}\bm{a}|\bm{j}\bm{b}),
+% \end{align}Momentum conservation makes Eq.~\eqref{eq:casida} block diagonal in the momentum transfer $\mathbf{Q}$: with $\mathcal{P}_{\mathbf{Q}}=\{(i,a):\mathbf{a}-\mathbf{i}=\mathbf{Q}\}$, $\mathbf{A}$ acts within $\mathcal{P}_{\mathbf{Q}}$ and $\mathbf{B}$ couples it only to $\mathcal{P}_{-\mathbf{Q}}$, so each $\mathbf{Q}$ can be solved separately. Since $(\bm{i}\bm{a}|\bm{b}\bm{j})=(\bm{i}\bm{a}|\bm{j}\bm{b})=v(\mathbf{Q})$ within a $\mathbf{Q}$-block, each block further reduces to the secular equation 
+\begin{equation}   
+1=4v(\mathbf{Q})\sum_{(i,a)\in\mathcal{P}_{\mathbf{Q}}}\frac{\Delta_{ia}}{\Omega_\nu^2(\mathbf{Q})-\Delta_{ia}^2},
+\label{eq:secular}
 \end{equation}
-where $\bm{A}$ and $\bm{B}$ have the matrix elements
-\begin{align}
-    A_{ia,jb} &= \delta_{ij}\delta_{ab}\left(\varepsilon_a^{0}-\varepsilon_i^{0}\right) + 2(ia|bj),\\
-    B_{ia,jb} &= 2(ia|jb).
-\end{align}
-Solving Eq.~\eqref{eq:casida} for the full supercell at once requires diagonalizing a matrix with dimension $2N_ON_V$, where $N_O$ and $N_V$ are the numbers of holes and particles; this would be intractable for all but the smallest supercells. However, momentum conservation makes Eq.~\eqref{eq:casida} block diagonal in the momentum transfer $\mathbf{Q}$. With the definition $\mathcal{P}_{\mathbf{Q}}=\{(i,a):\mathbf{K}_a-\mathbf{K}_i=\mathbf{Q}\}$, we see that $\mathbf{A}$ couples particle-hole pairs in $\mathcal{P}_{\mathbf{Q}}$, whereas $\mathbf{B}$ couples particle-hole pairs in $\mathcal{P}_{-\mathbf{Q}}$. Placing the $\mathbf{X}$ amplitudes on $\mathcal{P}_{\mathbf{Q}}$ and the $\mathbf{Y}$ amplitudes on $\mathcal{P}_{-\mathbf{Q}}$ \todo{What does this mean?}\claude{By Eq.~(1), $(ia|jb)\neq0$ only if $\mathbf K_a-\mathbf K_i=\mathbf K_j-\mathbf K_b$. So $\mathbf B$ connects a pair $(i,a)\in\mathcal P_{\mathbf Q}$ only to pairs $(j,b)\in\mathcal P_{-\mathbf Q}$, while $\mathbf A$ stays inside $\mathcal P_{\mathbf Q}$. The unknowns of one block are therefore $\mathbf X$ indexed by $\mathcal P_{\mathbf Q}$ and $\mathbf Y$ indexed by $\mathcal P_{-\mathbf Q}$, and nothing else couples in. Inversion $(j,b)\mapsto(-j,-b)$ maps $\mathcal P_{-\mathbf Q}$ one-to-one onto $\mathcal P_{\mathbf Q}$, which gives dimension $2|\mathcal P_{\mathbf Q}|$. Proposed wording: ``Since $\mathbf A$ preserves $\mathcal P_{\mathbf Q}$ while $\mathbf B$ maps it onto $\mathcal P_{-\mathbf Q}$, Eq.~\eqref{eq:casida} closes on the excitation amplitudes $\mathbf X$ on $\mathcal P_{\mathbf Q}$ together with the de-excitation amplitudes $\mathbf Y$ on $\mathcal P_{-\mathbf Q}$, a space of dimension $2|\mathcal P_{\mathbf Q}|$, since inversion maps $\mathcal P_{-\mathbf Q}$ onto $\mathcal P_{\mathbf Q}$.''}closes Eq.~\eqref{eq:casida} on a space of dimension $2|\mathcal{P}_{\mathbf{Q}}|$ for each $\mathbf{Q}$, yielding modes $\nu$ with quasibosonic frequencies $\Omega_\nu(\mathbf{Q})$ and amplitudes $(\mathbf{X}+\mathbf{Y})_\nu$. The quasibosonic coupling is
+where  $\Delta_{ia}=\varepsilon_a^{0}-\varepsilon_i^{0}$.
+The couplings $|g_\nu(\mathbf{Q})|^2$ are then determined as 
 \begin{equation}
-g_{\nu}(\mathbf{Q}) = \sqrt{2}\,v(\mathbf{Q})\sum_{i}(\mathbf{X}+\mathbf{Y})_{i,\,i+\mathbf{Q};\,\nu}.
-\label{eq:coupling}
+|g_\nu(\mathbf{Q})|^2=\left[8\,\Omega_\nu(\mathbf{Q})\sum_{(i,a)\in\mathcal{P}_{\mathbf{Q}}}\frac{\Delta_{ia}}{\left(\Omega_\nu^2(\mathbf{Q})-\Delta_{ia}^2\right)^2}\right]^{-1}.
+\label{eq:secular-g}
 \end{equation}
-\todo{Why does x+y have three indices?}
-\claude{The row index of $\mathbf X+\mathbf Y$ is a particle-hole pair $(i,a)$, i.e.\ two orbital labels, and $a$ is fixed by $\mathbf K_a=\mathbf K_i+\mathbf Q$; hence the subscript $i,\,i+\mathbf Q$. The third index is the mode $\nu$. Cleaner: $g_\nu(\mathbf Q)=\sqrt2\,v(\mathbf Q)\sum_{(i,a)\in\mathcal P_{\mathbf Q}}(\mathbf X+\mathbf Y)_{ia,\nu}$, with the remark that $\mathbf Y$ is relabelled by inversion before it is added to $\mathbf X$ (it lives on $\mathcal P_{-\mathbf Q}$). Also define ``star'' here, since BWs2 and SC-RC reuse it: ``the star of $\mathbf Q$ is the set of its images under the 48 operations of the cubic point group $O_h$''.}
-% CHANGED: g_nu(q) used consistently; the k-dependence is gone everywhere.
-$\Omega_\nu(\mathbf{Q})$ and $|g_\nu(\mathbf{Q})|^2$ are invariant under the cubic point group, so it suffices to solve Eq.~\eqref{eq:casida} for one $\mathbf{Q}$ in each star.
+The secular equation belonging to momentum transfer $\mathbf{Q}$ may be solved in $O(|\mathcal{P}_{\mathbf{Q}}|^2)$ time. Practically, this means that for a supercell of 10\,082 electrons in 42\,379 orbitals, all modes are obtained in about 5~minutes on one 32-core node.
 % CHANGED: "depends only on |q|" is false in a finite supercell; it depends on the star.
-For supercells approaching the TDL, the number of stars proliferates, so solution of Eq.~\eqref{eq:casida} once per-star is expensive, so instead we solve each star's Casida equation via an auxiliary-boson expansion~\cite{TODO} \todo{Do we actually need AB or is it just for show?}\claude{No, not even at $10^4$ electrons. (1) Our one-shot GW+C CBS$\to$TDL ladder (up to 10082e42379o) used the \emph{exact} per-$\mathbf Q$ Casida solution with no AB. Each block has $|\mathcal P_{\mathbf Q}|\le N_O$ (largest 303 at 1030e), and the code solves, uses and discards one $\mathbf Q$ at a time. Cost: 30~s/0.6~GB at 1030e2553o and 2~min/1.6~GB at 2042e5137o, i.e.\ about $N^2$ at fixed $N_{\rm orb}/N$. (2) Our SC-RC production runs used AB with $n_K=8$ for convenience, but exact-bath reruns at the gate cells agree to $W_1\le0.34$~meV, and the SC-RC cost is the propagation, not $W$. (3) The claim ``sublinear in $N$'' is not right: there are $O(N_{\rm orb})$ momentum transfers, so even one $\mathbf Q$ per star gives polynomial cost; only the analytic TDL $W$ is $N$-independent. Proposed replacement for the two sentences: ``Since $|\mathcal P_{\mathbf Q}|\le N_O$, every block is small, and we solve Eq.~\eqref{eq:casida} exactly, one $\mathbf Q$ per star; the measured cost of obtaining $W$ grows as $\approx N^2$ at fixed $N_{\rm orb}/N$.'' Then the AB citation can go.}. Thus, the scaling required to obtain the screened interaction is sublinear in $N$, when we exploit the symmetries of the UEG.
-\todo{one sentence on what AB gives (Krylov dimension, converged modes) and its scaling.}
-\claude{Only needed if you keep AB. Then: ``With $n_K=8$ block-Krylov steps the AB expansion is converged (8280 coupled modes instead of 24396 at 114e485o; QP unchanged, $W_1\le0.34$~meV in all SC-RC spectra).'' Otherwise delete this TODO together with the AB sentence.}
 
 \subsubsection{$G_0W_0$ self-energy}
 For $t>0$, the quasibosonic modes $\{\Omega_{\nu}(\mathbf{Q}),g_{\nu}(\mathbf{Q})\}$ define elements of the greater and lesser screened interaction through
 \begin{equation}
-  W^{(0),\gtrless}_Q(t) = -i\sum_\nu |g_\nu(\mathbf{Q})|^2\,e^{\mp i\Omega_\nu(\mathbf{Q}) t}.
+  W^{(0),\gtrless}_{\mathbf{Q}}(t) = -i\sum_\nu |g_\nu(\mathbf{Q})|^2\,e^{\mp i\Omega_\nu(\mathbf{Q}) t}.
   \label{eq:W-modes}
 \end{equation}
 Defining the occupation-weighted combination
 \begin{equation}
-  \mathcal{W}_{k,Q}(t) \equiv (1-n_{k-Q})\,W^{(0),>}_Q(t) + n_{k-Q}\,W^{(0),<}_Q(t),
+  \mathcal{W}_{\mathbf{k},\mathbf{Q}}(t) \equiv (1-n^0_{\mathbf{k}-\mathbf{Q}})\,W^{(0),>}_{\mathbf{Q}}(t) + n^0_{\mathbf{k}-\mathbf{Q}}\,W^{(0),<}_{\mathbf{Q}}(t),
   \label{eq:Wcal}
 \end{equation}
 the $G_0W_0$ correlation self-energy in the time domain is
 \begin{equation}
-  \Sigma^{G_0W_0}_{k}[G^0](t) = i\sum_{\mathbf{Q}}\mathcal{W}_{k,Q}(t)\,G^{0}_{k-Q}(t).
+  \Sigma^{G_0W_0}_{\mathbf{k}}[\mathbb{G}](t) = i\sum_{\mathbf{Q}}\mathcal{W}_{\mathbf{k},\mathbf{Q}}(t)\,\mathbb{G}_{\mathbf{k}-\mathbf{Q}}(t).
   \label{eq:sigma-c}
-\end{equation}\todo{Combine two equations into one and define nk.}
-\claude{Combined form (sign checked: it Fourier transforms to your commented-out frequency form):
-$\Sigma^{G_0W_0}_{k}(t)=-i\,\theta(t)\sum_{\mathbf Q,\nu}|g_\nu(\mathbf Q)|^2\,e^{-i[\varepsilon^0_{\mathbf k-\mathbf Q}+s_{\mathbf k-\mathbf Q}\Omega_\nu(\mathbf Q)]t}$, with $s_p=1-2n^0_p$. Inserting Eq.~\eqref{eq:W-modes} into Eq.~\eqref{eq:Wcal} and then into Eq.~\eqref{eq:sigma-c}, the empty ($s=+1$) and filled ($s=-1$) intermediates differ only in the sign of $\Omega_\nu$. This is the same $s_p$ that appears in $\Delta_{kp\nu}$, so you can introduce $s_p$ here and reuse it. If you keep $\mathcal W_{k,Q}$ for the SC-RC EOM, keep Eq.~\eqref{eq:Wcal} and fold only Eq.~\eqref{eq:sigma-c} into the sentence.
-Defining $n_k$ (one definition, two uses), proposed for Sec.~II: ``We define occupations through the spectral function, $n_k[A]=\int_{-\infty}^{\mu}A_k(\omega)\,d\omega$, with $\mu$ fixed by $N=2\sum_k n_k[A]$. For the non-interacting $A^0_k(\omega)=\delta(\omega-\varepsilon^0_k)$ this gives $\mu=E_{\rm F}$ and $n^0_k=\theta(k_{\rm F}-|\mathbf K_k|)$.'' The interacting $A_k$ then gives the momentum distribution of Sec.~III with no new definition. One caveat to state: $W$ and $\Sigma^{G_0W_0}$ use the reference $n^0$, never the interacting $n_k$ (that would be a further self-consistency), so write $n^0$ in Eqs.~\eqref{eq:Wcal} and the definition of $s_p$.}
+\end{equation}
 % whereas in the frequency domain it is
 % \begin{align}
 %   \Sigma^{G_0W_0}_{k}(\omega)
@@ -293,11 +287,11 @@ Defining $n_k$ (one definition, two uses), proposed for Sec.~II: ``We define occ
 % \end{align}
 
 \subsubsection{Retarded cumulant}
-In the retarded cumulant (RC) scheme, the dynamical cumulant may be obtained from the Landau form of Eq.~\eqref{eq:2c}, with $\beta_k(\omega) = \frac{1}{\pi}\left|\operatorname{Im} \Sigma_k^{G_0W_0}[G^0]\!\left(\omega+\varepsilon_k^0\right)\right|$.
+In the retarded cumulant (RC) scheme, the dynamical cumulant may be obtained from the Landau form of Eq.~\eqref{eq:2c}, with $\beta_{\mathbf{k}}(\omega) = \frac{1}{\pi}\left|\operatorname{Im} \Sigma_{\mathbf{k}}^{G_0W_0}[G^0]\!\left(\omega+\varepsilon_{\mathbf{k}}^0\right)\right|$.
 % Historically, the time-ordered cumulant (TC) has been the method of choice. However, it places spectral weight on only one side of the Fermi surface. Kas, Rehr, and Reining showed that the RC instead treats holes and particles on an equal footing~\cite{kas2014}, which is necessary to describe correlation effects that rely on mixing between occupied and virtual spaces.
 %  The scaling of RC is that which is required to compute the $G_0W_0$ self-energy, which, in turn is dominated by the cost of obtaining the screened interaction $W^{(0)}$,
-The bottleneck of an RC calculation is obtaining $W$, which scales sublinearly with $N$ when one takes advantage of symmetries in the UEG. \todo{Polish this when you get answers for the Cost of obtaining of $W$.}
-\claude{Proposed: ``The cost of an RC calculation is dominated by obtaining $W$ ($\approx N^2$, see above). With the discrete modes $\beta_k$ is a sum of delta functions at $\omega_j=\varepsilon^0_{\mathbf k-\mathbf Q}-\varepsilon^0_k+s\,\Omega_\nu(\mathbf Q)$ with weights $|g_\nu(\mathbf Q)|^2$, so Eq.~\eqref{eq:2c} is evaluated in closed form, $\tilde C_k(t)=\sum_j\frac{|g_j|^2}{\omega_j^2}\left(e^{-i\omega_jt}+i\omega_jt-1\right)$, at cost $O(N_{\rm modes}N_t)$ per $k$.'' Showing that closed form is worth one line, since it is what the code evaluates.}
+Once $W$ is known, $\tilde{C}_{\mathbf{k}}(t)$ may be obtained after a sum over all $N_{\rm modes}=N_ON_V$ modes.
+% The bottleneck of an RC calculation is obtaining $W$, which scales as $O(|\mathcal{P}_{\mathbf{Q}}|^2)$, as discussed above.
 \subsubsection{Self-consistent retarded cumulant}
 \label{sec:sc-rc} % CHANGED: renamed from sec:sc-prc; update any \ref to it.
 For many decades, self-consistent MBPT in the screened interaction has been pursued via iteration on the Dyson equation of Eq.~\eqref{eq:dyson}.
@@ -308,14 +302,14 @@ An alternative approach is self-consistent MBPT in the screened interaction via 
 
 We start from the exact equation of motion (EOM) for the retarded Green's function, which for $t>0$ reads
 \begin{align}
-  i\,\partial_t G_{k}(t) &= \varepsilon_k^0\,G_{k}(t)
-  + \int_0^t d\tau\,\Sigma_k(t-\tau)\,G_{k}(\tau).
+  i\,\partial_t G_{\mathbf{k}}(t) &= \varepsilon_{\mathbf{k}}^0\,G_{\mathbf{k}}(t)
+  + \int_0^t d\tau\,\Sigma_{\mathbf{k}}(t-\tau)\,G_{\mathbf{k}}(\tau).
   \label{eq:tcl-dyson}
 \end{align}
 Taking a $G_0W_0$ approximation for the self-energy and then performing the modified direct interaction approximation (MDIA) closure, leads to the SC-RC EOM
 \begin{align}
-  i \partial_t G_{k}(t) &= \varepsilon_k^{\rm HF}\,G_{k}(t) \nonumber \\&
-  + i \sum_{\mathbf{Q}}\int_0^t d\tau\,\mathcal{W}_{k,Q}(t-\tau)\,\frac{G_{k-Q}(t)}{G_{k-Q}(\tau)}\,G_{k}(\tau).
+  i \partial_t G_{\mathbf{k}}(t) &= \varepsilon_{\mathbf{k}}^{\rm HF}\,G_{\mathbf{k}}(t) \nonumber \\&
+  + \sum_{\mathbf{Q}}\int_0^t d\tau\,\mathcal{W}_{\mathbf{k},\mathbf{Q}}(t-\tau)\,\frac{G_{\mathbf{k}-\mathbf{Q}}(t)}{G_{\mathbf{k}-\mathbf{Q}}(\tau)}\,G_{\mathbf{k}}(\tau).
 \label{eq:sc-rc-vide}
 \end{align}
 % The first approximation is $\Sigma_k(t)\approx\Sigma^x_k+\Sigma^{G_0W_0}_k(t)$, resulting in
@@ -338,22 +332,21 @@ Taking a $G_0W_0$ approximation for the self-energy and then performing the modi
 With some algebraic manipulations, we can bring the EOM to the form
 % amenable to forward-time integration, write $G_k(t) = -i\,e^{-i\varepsilon_k t + C_k(t)}$ with $C_k(0)=0$, and set $\bm{K}_p = \bm{K}_k-\mathbf{Q}$. Then, combination of Eqs.~\eqref{eq:W-modes} and~\eqref{eq:Wcal}, yields
 \begin{align}
-  \partial_t C_k(t)
+  \partial_t C_{\mathbf{k}}(t)
 %  &= -i\sum_{\mathbf{Q}}\int_0^t d\tau\,\mathcal{W}_{k,Q}(t-\tau)\,
 %   e^{-i(\varepsilon_p-\varepsilon_k)(t-\tau)}\,\\ &\times
 %   e^{-[C_k(t)-C_k(\tau)]+[C_p(t)-C_p(\tau)]}\nonumber\\
-  &= -\sum_{\mathbf{Q},\nu}
-  |g_\nu(\mathbf{Q})|^2\int_0^t d\tau\,e^{-i\Delta_{kp\nu}(t-\tau)}\,\\ &\times
-  e^{-[C_k(t)-C_k(\tau)]+[C_p(t)-C_p(\tau)]},
+  &= -i\Sigma_{\mathbf{k}}^x -\sum_{\mathbf{Q},\nu}
+  |g_\nu(\mathbf{Q})|^2\int_0^t d\tau\,e^{-i\Delta_{\mathbf{k}\mathbf{p}\nu}(t-\tau)}\, \nonumber\\ &\times
+  e^{-[C_{\mathbf{k}}(t)-C_{\mathbf{k}}(\tau)]+[C_{\mathbf{p}}(t)-C_{\mathbf{p}}(\tau)]},
   \label{eq:cumulant-final}
 \end{align}
 which is a form amenable to numerical solution via forward time integration.
-\claude{Typesetting: the \texttt{\textbackslash\textbackslash} inside this \texttt{align} gives two equation numbers; add \texttt{\textbackslash nonumber} on the first line. Also the cost statement below: the VIDE costs $O(N_{\rm terms}N_t^2)$, where $N_{\rm terms}$ (pairs $k$, $\mathbf k-\mathbf Q$ times modes) grows as $\approx N^{1.8}$ after the one-representative-per-star reduction of the hole sites; $O(N_t^2)$ alone hides the $N$ dependence.}
-We have introduced the shorthand $p=k-Q$ and
+We have introduced the shorthand $\mathbf{p}=\mathbf{k}-\mathbf{Q}$ and
 \begin{equation}
-  \Delta_{kp\nu} = \varepsilon_p^{\rm HF}-\varepsilon_k^{\rm HF} + s_p\,\Omega_\nu(\mathbf{Q}),\qquad s_p=1-2n_p .
+  \Delta_{\mathbf{k}\mathbf{p}\nu} = \varepsilon_{\mathbf{p}}^{0}-\varepsilon_{\mathbf{k}}^{0} + s_{\mathbf{p}}\,\Omega_\nu(\mathbf{Q}),\qquad s_{\mathbf{p}}=1-2n^0_{\mathbf{p}} .
 \end{equation}
-We solve this VIDE by the predictor-corrector method outlined by Robinson. Once $W$ is obtained, solution of the SC-RC VIDE scales as $O(N_t^2)$, where $N_t$ is the number of time steps used.
+We solve this VIDE by the predictor-corrector method outlined by Robinson. Once $W$ is known, solution of the SC-RC VIDE scales as $O(N_{\rm modes}N_t^2)$, where $N_t$ is the number of time steps used for forward integration.
 \section{Results}
 \subsection{Finite basis} % CHANGED: "Found basis" looked like a dictation error; rename if you meant something else
 % We first compute spectral functions at the bottom of the band ($k=0$) for finite supercells of the UEG, converging towards the TDL+CBS. The exact answer may be obtained by EOM-CCSDT, which is only tractable for supercells with less than 14 electrons in 19 orbitals, which is shown in Fig.~\ref{fig:k0_methods_3cells}a. % CHANGED: add panel labels (a)-(c) to the figure itself
@@ -367,8 +360,7 @@ We solve this VIDE by the predictor-corrector method outlined by Robinson. Once 
 We first compute spectral functions for finite supercells of the UEG at $k=0$. Simulation of electron removal at the bottom of the band is a stringent test for our methods, because vertex corrections are prominent in this regime.
 % the theory must describe a hole scattering into any state between $k=0$ and $k=k_F$.
 %  Experimental spectra of metallic sodium suggest that these processes combine to form an infinite replica of satellite peaks, with successively decreasing intensities. A theory that is able to describe this phenomenon is said to incorporate vertex corrections.
-In figure \ref{fig:k0_methods_3cells}, we compare the different cumulant methods considered, with EOM-CCSD serving as a reference in the smaller supercell. \todo{Maybe we want to change this figure to two panels; 114e485o and then the largest bws2+c can do.}
-\claude{Done as four panels for now (Fig.~\ref{fig:k0_methods_3cells} now shows \texttt{figs/k0\_methods\_4cells.png}): (a) 14e19o, (b) 114e485o, (c) 922e3887o, (d) 2042e8601o; (c) and (d) have $N_{\rm orb}/N\approx4.2$ and no CCSD. The large-cell curves come from the CBS$\to$TDL campaign files; at 114e485o those loaders reproduce panel (b) (SC-RC and BWs2+C peaks identical, RC within 0.03~eV). QP / first-satellite peaks (eV), 114e $\to$ 922e $\to$ 2042e: RC $-6.31/-11.90 \to -5.67/-11.34 \to -5.53/-11.20$; SC-RC $-6.07/-13.27 \to -5.56/-12.32 \to -5.43/-12.17$; BWs2+C(2,2) QP $-3.90\to-1.09\to+0.34$; BWs2+C(4,0) QP $-4.58\to-1.92\to-0.62$.}
+In figure \ref{fig:k0_methods_3cells}, we compare the different cumulant methods considered, with EOM-CCSD serving as a reference in the smaller supercells. 
 % For the supercell of 14 electrons in 19 orbitals, as shown in figure \ref{fig:k0_methods_3cells}a, there are just 7 such states, and, thus, the scattering processes collectively produce one satellite structure, as shown by the exact result due to EOM-CCSDT. All cumulant methods predict an infinite replica of satellite peaks with the incorrect spacings. However, SC-RC knows to place the vast majority of its spectral weight apart from the quasiparticle (QP) into the first satellite structure.
 %  This is consistent with findings which suggest that one-shot cumulant expansions do not work well for small systems.
 %  we see that EOM-CCSD and RC agree on the quasiparticle (QP) peak location within $\approx 0.1$~eV of EOM-CCSDT. However,
@@ -381,8 +373,7 @@ In figure \ref{fig:k0_methods_3cells}, we compare the different cumulant methods
 % with the former method predicting a taller (shorter) QP (first satellite) peak by $\approx 0.1$~eV$^{-1}$ ($\approx X$~eV$^{-1}$).
 % The third peak predicted by EOM-CCSD is a finite-size effect, as the theory only considers single and double excitations. At larger supercells, EOM-CCSD is intractable. \todo{Analysis of the third panel.}However, experimental work on metallic sodium suggests the existence of an infinite replica of satellite peaks. Only a cumulant expansion can produce such a structure. However, figure \ref{fig:k0_methods_3cells}a shows that RC
 \subsubsection{BWs2+C}
-We see that a \emph{renormalized} cumulant expansion in the bare interaction does produce a spectrum with a infinite replica of satellites, unlike 2+C.
-\claude{Wording: ``an infinite ladder (or series) of satellites''; ``replica'' is singular and reads oddly (same in the TDL section).}
+We see that a cumulant expansion in a \emph{renormalized} bare interaction does produce a spectrum with a infinite ladder of satellites, unlike 2+C.
 % This is similar to the structure of a spectrum predicted by a cumulant expansion in the RPA screened interaction (RC).
 % Notably, BWs2+C constitutes an improvement over a cumulant expansion in the bare interaction (2+C), which produces no such structure.
 The centroid of the BWs2+C spectral function is guaranteed to coincide with RC, as both theories respect the Landau form of Eq.~\eqref{eq:2c}.
@@ -397,13 +388,12 @@ As we approach the TDL, we show in the Appendix \todo{Make this appendix. We pro
 % , as we move towards larger supercells, SC-RC agrees with EOM-CCSD and RC on the QP peak location to within $\approx 0.2$~eV. However, the height of the QP peak predicted by SC-RC is lower than that of EOM-CCSD, while remaining consistently higher than that of RC. Interestingly, it places its first satellite feature at even a higher binding energy than EOM-CCSD. It follows the behavior of all cumulant methods by predicting a third satellite feature at around $-13.5$~eV. However, notably, this third satellite feature is very weak, with a height of around $0.05$~eV$^{-1}$, which tends towards agreement with the prediction of the exact EOM-CCSDT and EOM-CCSD, which say that there are two main peaks in this system. This is a rebuke of the one-shot SC-RC (RC), which still puts a large amount of its spectral weight into the third satellite peak at The binding energy of just under $12$~eV.
 %  In figure \ref{fig:k0_methods_3cells}b, SC-RC places its QP peak location in between that of EOM-CCSD and RC. Interestingly, it still predicts a higher height with respect to RC, but now with a lower height with respect to EOM-CCSD. It places its first satellite peak at a higher binding energy than RC and EOM-CCSD with a height just above RC. In this way, SC-RC interpolates between RC and EOM-CCSD, by predicting a sharper quasiparticle peak relative to the former and also a sharper satellite with respect to the latter.
 We see that SC-RC consistently predicts a larger spacing between the QP and first satellite peaks relative to its one-shot counterpart, RC. Also, SC-RC predicts sharper quasiparticle and satellite peaks relative to RC.
-\claude{Numbers from the four-panel figure (QP $-$ first satellite, eV): RC 5.59 (114e), 5.67 (922e), 5.67 (2042e); SC-RC 7.20, 6.77, 6.74. QP heights (1/eV): RC 0.158/0.145/0.142, SC-RC 0.179/0.163/0.159. At 14e19o (panel a) SC-RC places nearly all non-QP weight in one satellite. This is the one cell with CCSDT, and that behaviour is closer to it than RC's evenly spaced ladder.}
 The latter observation is consistent with Robinson's findings for the Holstein model, where the self-consistent cumulant gave more pronounced features than the one-shot cumulant.
 
 
 \begin{figure*}
 \includegraphics{figs/k0_methods_4cells.png}% CLAUDE: was figs/k0_methods_3cells.png
-\caption{\label{fig:k0_methods_3cells}Spectral functions at $k=0$ for supercells of (a) 14 electrons in 19 orbitals ($\eta=0.2$~eV), (b) 114 electrons in 485 orbitals ($\eta=0.8$~eV), and (c) 294 electrons in 619 orbitals ($\eta=0.8$~eV). \todo{Change panel (c) to a larger supercell? Also comment on the finite broadening used. }\claude{Proposed caption: ``Spectral functions at $k=0$, $r_s=4$, for supercells of (a) 14 electrons in 19 orbitals, (b) 114 in 485, (c) 922 in 3887, and (d) 2042 in 8601 orbitals. CCSDT~[McClain] and EOM-CCSD are shown where tractable. The broadening $\eta$ is applied only to the final $G(t)$, as $e^{-\eta t}$, i.e.\ as a Lorentzian convolution of $A(\omega)$; self-energies are evaluated with $\eta_\Sigma=27$~meV, and the SC-RC kernel is undamped. We use $\eta=0.2$~eV for 14e19o to resolve its isolated poles and $\eta=0.8$~eV for the larger cells to smooth the finite-size comb of poles.'' (Our old 0.3~eV QP shift from broadening came from putting a large $\eta$ inside $\Sigma$; none of these curves do that.) Rename the label to \texttt{fig:k0\_methods} when you are happy with the layout.}}
+\caption{\label{fig:k0_methods_3cells}Spectral functions at $k=0$, $r_s=4$, for supercells of (a) 14e19o (14 electrons in 19 orbitals), (b) 114e485o, (c) 922e3887o, and (d) 2042e8601o. A manual broadening of $\eta=0.2$~eV for 14e19o, while $\eta=0.8$~eV for all larger cells. }
 \end{figure*}
 % \begin{figure*}
 % \includegraphics{figs/finite_akw_rc_scrc_bws2c_22_bws2c_40.png}
@@ -412,12 +402,10 @@ The latter observation is consistent with Robinson's findings for the Holstein m
 \subsection{Thermodynamic limit }
 \subsubsection{Momentum-resolved spectra }
 Next, we compare the momentum-resolved spectral functions of RC and SC-RC in the TDL in figure \ref{fig:tdl_akw}. In a continuation of what we saw in finite supercells at k=0, with respect to RC, SC-RC predicts a larger spacing and a deeper valley between the QP and the first satellite feature.  \todo{Can you predict this from the equations?}
-\claude{Not rigorously; a heuristic only. In RC the emission term in Eq.~\eqref{eq:cumulant-final} oscillates at the bare $\Delta_{kp\nu}$, so the satellites sit about $\Omega$ below the HF anchor. In SC-RC the intermediate phase $e^{-i\varepsilon_p(t-\tau)}$ is replaced by $G_p(t)/G_p(\tau)$, so the emission happens at the \emph{dressed} intermediate energies, which are themselves pulled down by their own satellites. That opens the QP--satellite gap, and the $-[C_k(t)-C_k(\tau)]$ term compensates the target's own shift. A clean test is the Holstein model (single mode), where the RC gap is exactly $\omega_0$: if SC-CE there also widens it (Robinson's Fig.~1), we can say this without claiming a derivation.} It also places the majority of its spectral weight into the QP and first satellite. Notably, \emph{above} the Fermi level, In contrast with RC, SC-RC predicts an infinite replica of satellite peak  semblance of a main quasiparticle feature with a ladder of satellites at repeatedly spaced intervals. This is consistent with the physical intuition that far away from the Fermi level, This system has a localized fermion coupled to a bath of plasmons. Below the Fermi level, the fermion is a hole, while above, it is an electron. This behavior could be observed in inverse photoemission experiments. However, getting this behavior comes at the expense of generating a peak at a lower (higher) binding energy than the QP peak when below (above) the Fermi level. \todo{Is there any reason why we would physically expect this behavior? If not, this is probably an erroneous prediction. }
-\claude{Read off how far the extra peak sits from the QP before deciding. A physical particle-side (or hole-side) satellite sits about one plasmon energy away ($\sim\Omega_p\approx6$~eV); RC shows that feature too. A peak within a few tenths of an eV of the QP, on the $\mu$ side, matches the near-$k_{\rm F}$ negative-weight lobe we found ($\approx0.12$~eV from the QP, a beat in $G(t)$ with period $\approx1500$~a.u.), which is an artefact of the closure. In that case say so explicitly and connect it to the $n_k$ section, since it has the same origin.}
+\claude{Not rigorously; a heuristic only. In RC the emission term in Eq.~\eqref{eq:cumulant-final} oscillates at the bare $\Delta_{kp\nu}$, so the satellites sit about $\Omega$ below the HF anchor. In SC-RC the intermediate phase $e^{-i\varepsilon_p(t-\tau)}$ is replaced by $G_p(t)/G_p(\tau)$, so the emission happens at the \emph{dressed} intermediate energies, which are themselves pulled down by their own satellites. That opens the QP--satellite gap, and the $-[C_k(t)-C_k(\tau)]$ term compensates the target's own shift. A clean test is the Holstein model (single mode), where the RC gap is exactly $\omega_0$: if SC-CE there also widens it (Robinson's Fig.~1), we can say this without claiming a derivation.} It also places the majority of its spectral weight into the QP and first satellite. Notably, \emph{above} the Fermi level, In contrast with RC, SC-RC predicts an infinite replica of satellite peak  semblance of a main quasiparticle feature with a ladder of satellites at repeatedly spaced intervals. This is consistent with the physical intuition that far away from the Fermi level, This system has a localized fermion coupled to a bath of plasmons. Below the Fermi level, the fermion is a hole, while above, it is an electron. This behavior could be observed in inverse photoemission experiments. However, getting this behavior comes at the expense of generating a peak at a lower (higher) binding energy than the QP peak when below (above) the Fermi level. There is no reason to expect such a feature, so this is likely an erroneous prediction of SC-RC. 
 \begin{figure*}
 \includegraphics{figs/tdl_akw_quad_eta0.05_ev.png}
-\caption{\label{fig:tdl_akw}Spectral functions across momenta at rs = 4 of the UEG in the TDL obtained with (a) RC,(b) SC-RC, (c) The improper retarded cumulant (IRC) (Side, Dave's paper ), and (d) G0W0 (Cite Dave's paper. ). A finite broadening of 0.05 eV was used.}
-\claude{Build issue: with a standard graphicx the dot in \texttt{tdl\_akw\_quad\_eta0.05\_ev.png} is read as the start of the extension (pdflatex stops with ``Unknown graphics extension: .05\_ev.png''). Write \texttt{\textbackslash includegraphics\{\{figs/tdl\_akw\_quad\_eta0.05\_ev\}.png\}}; I did not change your line. Caption fixes: (1) The figure's panel order is RC (top left), IRC (top right), SC-RC (bottom left), G$_0$W$_0$ (bottom right); either relabel the caption or reorder the panels. (2) The IRC and G$_0$W$_0$ panels are digitized from Mayers, Hybertsen and Reichman, Phys.\ Rev.\ B \textbf{94}, 081109(R) (2016) (``Dave's paper''), not computed by us, so say ``reproduced from Ref.~[Mayers2016]'', and check whether reuse needs permission. (3) Panel labels in the figure now read RC / SC-RC, matching the text.}
+\caption{\label{fig:tdl_akw}Spectral functions across momenta at rs = 4 of the UEG in the TDL obtained with RC (top left), IRC (top right), SC-RC (bottom left), G$_0$W$_0$ (bottom right). A finite broadening of 0.05 eV was used.}
 \end{figure*}
 \subsubsection{Momentum distribution }
 \todo{Depends on what Joonho says.}
@@ -425,22 +413,21 @@ Next, we compare the momentum-resolved spectral functions of RC and SC-RC in the
 Finally, we look at the momentum distribution predicted by SC-RC. It follows that of RC closely, with a deviation from RC (and all other established methods) at the Fermi surface. At the Fermi surface, the QP is expected to have an infinite lifetime, so that when it crosses $k_F$ we expect a sharp drop in the momentum distribution, equivalent to $Z_{\text{QP}}$. Closer inspection shows that This unphysical behavior is due to the appearance of negative spectral weight, specifically near $k_F$ (which we demonstrate in the appendix \todo{Make this appendix. Probably we want two panels that show the spectral function before and after crossing, and then two panels: one a different surface and one far below. }\claude{Existing material for it: \texttt{ueg/11/sc\_rc\_tdl/plots/scce\_positive/A\_kscan.py} (A at 0.931--1.041~$k_{\rm F}$, Gaussian taper 23~meV, shows the $-0.10$ negative weight at every $k$ near $k_{\rm F}$) and \texttt{plots/extra/gt\_abs.py} ($|G(t)|$ below and above $k_{\rm F}$). Your four panels map onto A\_kscan rows directly.}). Robinson observed this exact same phenomenon in his study. We tried Projecting out this negative spectral weight, but during and after propagation, but This did not lead to improvement in the momentum distribution.
 \subsubsection{Correlation energies}
 % Now we can assess the behavior of methods directly in the TDL in figure \ref{fig:tdl_akw}. as was suggested in Figure \ref{fig:k0_methods_3cells}, BWS2+C does not give a well-defined answer in the TDL, so we just explore SC-RC. As we saw in our convergence study of figure \ref{fig:finite_akw}, the Satellite features are much more pronounced than for RC. The spacing between the quasiparticle and satellites is N ev in SC-RC, compared to the M eV predicted by RC. It is not known what the exact spacing between the quasiparticle and satellite should be, but we do know that the Sommerfeld plasmon frequency is 5.89 eV, which corresponds to the long-wavelength value. For comparison, we also provide the spectra predicted by IRC and G0W0, which Predict a large spacing between the quasiparticle peak and the first satellite, which is larger than what is predicted by experiment.
-Total energies may be obtained from SC-RC via the Galitski-Migdal formulation, which is given by
+Total energies may be obtained from SC-RC via the Galitskii-Migdal formulation, which is given by
 \begin{align}
-    E=\frac{1}{2}\sum_k \int_{-\infty}^{\mu} d \omega\left[\epsilon_k+\omega\right] A_k(\omega).
+    E=\sum_{\mathbf{k}} \int_{-\infty}^{\mu} d \omega\left[\varepsilon^0_{\mathbf{k}}+\omega\right] A_{\mathbf{k}}(\omega).
 \end{align}
-Then, the correlation energy per particle may be obtained as $\epsilon_{\text {corr }}=\frac{E-E_{H F}}{N}$, where $E$ is the total energy and $E_{H F}$ is the total Hartree-Fock energy.
-\claude{Fixes to the GM formula: the bracket should hold the bare one-body energy $\varepsilon^0_k=|\mathbf K_k|^2/2$ (not a generic $\epsilon_k$), and a spin factor is needed: $E=\sum_k\int_{-\infty}^{\mu}d\omega\,(\varepsilon^0_k+\omega)A_k(\omega)$ for spin-restricted $A_k$ (i.e.\ $2\times\tfrac12$). Also state $\mu$: our code (\texttt{continuum/properties.py}) uses $k^2/2+\omega$ and fixes $\mu$ by the particle count $N=2\sum_k n_k[A]$, the same counting rule as the $n_k$ definition proposed in Sec.~II; one sentence saying so answers your commented TODO. Spelling: ``Galitskii''.} SC-RC largely follows RC across densities, but notably strays in the direction of QMC at lower $r_s$.
+Then, the correlation energy per particle may be obtained as $\frac{E-E_{\rm HF}}{N}$, where $E$ is the total energy and $E_{H F}$ is the total Hartree-Fock energy.
+ SC-RC largely follows RC across densities, but notably strays in the direction of QMC at lower $r_s$.
 %  \todo{How do we compute the chemical potential? Is it the HF or the SC-RC one?}
 \begin{figure*}
 \includegraphics{figs/eps_c.png}
-\caption{\label{fig:eps_c}Correlation energies per particle in the TDL for different Wigner-Seitz radii. The reference correlation energies are taken from unbiased quantum Monte Carlo calculations. (To-do: verify if this is true and cite)}
-\claude{Checked against \texttt{kas\_fig2\_table2.py}: the references are VWN80 (Vosko--Wilk--Nusair parametrization of Ceperley--Alder QMC; this is the ``QMC'' column of Kas, Rehr and Reining's table) and VMC/DMC from Azadi, Drummond and Vinko, Phys.\ Rev.\ B \textbf{107}, L121105 (2023). Fixed-node DMC is not ``unbiased''; say ``quantum Monte Carlo (VMC, DMC) and its VWN parametrization''. The figure also shows G$_0$W$_0$, IRC (Mayers 2016 table) and RC (Kas 2014 table); cite those in the caption.}
+\caption{\label{fig:eps_c}Correlation energies per particle in the TDL for different Wigner-Seitz radii. \todo{Decide which references we want to keep. }}
 \end{figure*}
 \begin{figure*}
 \includegraphics{figs/nk_rs4.png}
-\caption{\label{fig:nk_rs4}Momentum distribution function at rs = 4 of the UEG in the TDL obtained with (a) RC,(b) SC-RC, (c) The improper retarded cumulant (IRC) (Side, Dave's paper ), and (d) G0W0 (Cite Dave's paper. ).}
-\claude{This figure is a single panel, not (a)--(d): the curves are QMC (Holzmann et al., digitized from Kas Fig.~2), G$_0$W$_0$ and RC (Kas, Rehr, Reining 2014), IRC (Mayers 2016), SC-RC (ours), and Compton data for Na. Rewrite the caption as a list of curves. Near-$k_{\rm F}$ SC-RC nodes within $3\sigma$ of $\mu$ are omitted in the plot; say so in the caption.}
+\caption{\label{fig:nk_rs4}Momentum distribution function at rs = 4 of the UEG in the TDL obtained with QMC (Holzmann et al., digitized from Kas Fig.~2), G$_0$W$_0$ and RC (Kas, Rehr, Reining 2014), IRC (Mayers 2016), SC-RC (ours), and Compton data for Na. Rewrite the caption as a list of curves. Near-$k_{\rm F}$ SC-RC nodes within $3\sigma$ of $\mu$ are omitted in the plot.}
+\claude{This figure is a single panel, not (a)--(d): the curves are QMC (Holzmann et al., digitized from Kas Fig.~2), G$_0$W$_0$ and RC (Kas, Rehr, Reining 2014), IRC (Mayers 2016), SC-RC (ours), and Compton data for Na. Rewrite the caption as a list of curves. The manifestation of the negative spectral weight predicted by SC-RC is the absence of the expected sharp dip in the momentum distribution at $k_{\rm F}$.}
 \end{figure*}
 
 % \subsection{\label{sec:citeref}Citations and References}
@@ -532,14 +519,14 @@ Then, the correlation energy per particle may be obtained as $\epsilon_{\text {c
 \section{Comparison of the Holm--Aryasetiawan (HA) self-consistent cumulant with SC-RC}
 \label{app:holm}
 % \subsubsection{What Holm solves}
-Denote by $\Sigma^{\rm c}_k[G]$ the self-energy of Eq.~\eqref{eq:sigma-c} with the undressed $G^0_{\mathbf{k}-\mathbf{Q}}$ replaced by the dressed $G_{\mathbf{k}-\mathbf{Q}}$.
+Denote by $\Sigma^{\rm c}_{\mathbf{k}}[G]$ the self-energy of Eq.~\eqref{eq:sigma-c} with the undressed $G^0_{\mathbf{k}-\mathbf{Q}}$ replaced by the dressed $G_{\mathbf{k}-\mathbf{Q}}$.
 Equating the Dyson and cumulant expansions for the interacting Green's function to first order in $W$ gives
 \begin{equation}
-  C_k(t) = -i\Sigma^x_k t
-  - i\int_0^t ds\,(t-s)\,e^{i\varepsilon^0_k s}\,\Sigma^{\rm c}_k[G](s),
+  C_{\mathbf{k}}(t) = -i\Sigma^x_{\mathbf{k}} t
+  - i\int_0^t ds\,(t-s)\,e^{i\varepsilon^0_{\mathbf{k}} s}\,\Sigma^{\rm c}_{\mathbf{k}}[G](s),
   \label{eq:app-c1}
 \end{equation}
-In the first iteration of the self-consistent procedure, HA take $\Sigma^{\rm c}_k[G^0]\equiv\Sigma^{G_0W_0}_k$, which corresponds to RC.  Then, HA feed the cumulant Green's function, solved for via Eq.~\eqref{eq:cumulant}, back into $\Sigma^{\rm c}_k[G]$ of Eq.~\eqref{eq:app-c1}, while keeping the bare phase $e^{i\varepsilon^0_k s}$ at the noninteracting level. The resulting equation of motion for the Green's function is
+In the first iteration of the self-consistent procedure, HA take $\Sigma^{\rm c}_{\mathbf{k}}[G^0]\equiv\Sigma^{G_0W_0}_{\mathbf{k}}$, which corresponds to RC.  Then, HA feed the cumulant Green's function, solved for via Eq.~\eqref{eq:cumulant}, back into $\Sigma^{\rm c}_{\mathbf{k}}[G]$ of Eq.~\eqref{eq:app-c1}, while keeping the bare phase $e^{i\varepsilon^0_{\mathbf{k}} s}$ at the noninteracting level. The resulting equation of motion for the Green's function is
 % cumulant is
 % \begin{align}
 %   \partial_t C_k(t)
@@ -553,16 +540,13 @@ In the first iteration of the self-consistent procedure, HA take $\Sigma^{\rm c}
 %  And we see that the formalisms are the same, with the only difference being that the cumulant phase is $C_{\mathbf{k}-\mathbf{Q}}(s)-C_{\mathbf{k}-\mathbf{Q}}(0)$ instead of $-\left[C_k(t)-C_k(t-s)\right]+\left[C_{\mathbf{k}-\mathbf{Q}}(t)-C_{\mathbf{k}-\mathbf{Q}}(t-s)\right]$ as in SC-RC. Since $C=O(|g|^2)$, both self-consistent schemes reduce to the one-shot RC at $O(W)$ and first differ at $O(W^2)$.
 % This leads to the equation of motion
 \begin{align}
-  i\partial_t G_k(t)
-  &= \varepsilon^{\rm HF}_k\,G_k(t) \nonumber\\
-  &+ i\sum_{\mathbf{Q}}\int_0^t d\tau\,\mathcal{W}_{k,Q}(t-\tau)\,
+  i\partial_t G_{\mathbf{k}}(t)
+  &= \varepsilon^{\rm HF}_{\mathbf{k}}\,G_{\mathbf{k}}(t) \nonumber\\
+  &+ i\sum_{\mathbf{Q}}\int_0^t d\tau\,\mathcal{W}_{\mathbf{k},\mathbf{Q}}(t-\tau)\,
   G_{\mathbf{k}-\mathbf{Q}}(t-\tau)\,
-  {\frac{G^0_k(\tau)}{G^0_k(t)}\,G_k(t)} .
+  {\frac{G^0_{\mathbf{k}}(\tau)}{G^0_{\mathbf{k}}(t)}\,G_{\mathbf{k}}(t)} .
   \label{eq:app-holm-vide}
-\end{align} Solution of this EOM via forward time integration requires, at each time step, the determination of a memory kernel that involves undressed Green's functions. This is to be compared with the EOM for SC-RC in Eq.~\eqref{eq:sc-rc-vide}, in which the memory kernel only deals with dressed Green's functions. Thus, we conclude that the cumulant approximation of HA is not self-consistent in the Green's function. \todo{How do we say that HA are updating the chemical potential at each iteration?}
-\claude{Proposed paragraph, to verify against Holm and Aryasetiawan, Phys.\ Rev.\ B \textbf{56}, 12825 (1997) for exactly what they re-determine each iteration: ``In Eq.~\eqref{eq:app-holm-vide} the intermediate state carries its dressed renormalisation through $G_{\mathbf k-\mathbf Q}$, but the target keeps its bare phase $G^0_k(\tau)/G^0_k(t)=e^{i\varepsilon^0_k(t-\tau)}$. The effective transition energy in the kernel is therefore $E_{\mathbf k-\mathbf Q}-\varepsilon^0_k$ rather than $E_{\mathbf k-\mathbf Q}-E_k$, and the target's own shift, already contained in $e^{C_k}$, is counted a second time. HA re-determine the chemical potential at each iteration, which shifts the reference energies by a single $k$-independent constant. This removes the double counting exactly at $k_{\rm F}$, where $E_{k_{\rm F}}=\mu$ by definition, but only on average elsewhere, since $E_k-\varepsilon^0_k$ varies with $k$. In SC-RC the factor $G_k(\tau)/G_k(t)$, i.e.\ the term $-[C_k(t)-C_k(\tau)]$ in Eq.~\eqref{eq:cumulant-final}, removes it for every $k$.'' Supporting evidence from our TDL tests: without the $\mu$ re-pinning, the bare-anchored iteration runs away by about $-2.8$~eV per iteration at $k=0$. That is the double counting made visible, and it can go in as one sentence.}
-
-
+\end{align} Solution of this EOM via forward time integration requires, at each time step, the determination of a memory kernel that involves undressed Green's functions. This is to be compared with the EOM for SC-RC in Eq.~\eqref{eq:sc-rc-vide}, in which the memory kernel only deals with dressed Green's functions. Thus, we conclude that the cumulant approximation of HA is not self-consistent in the Green's function. 
 % \appendix
 % \subsection{Comparing self-consistent cumulants on the hole-only quasiboson model}
 % \subsubsection{Holms' scheme}
